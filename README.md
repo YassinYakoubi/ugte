@@ -1,41 +1,41 @@
 # UGTE — Organization Management Platform
 
-A multi-campus, centralized operations platform for research, editorial, creative production, quality review and publishing.
+A centralized multi-campus operations platform for research, editorial, creative production, quality review and publishing.
 
 ## Stack
-- Next.js App Router + TypeScript
-- Tailwind CSS
+- Next.js 16 App Router + TypeScript
+- Tailwind CSS v4
 - Supabase Auth, PostgreSQL, RLS and Storage
-- Zod validation
+- Lucide icons
 
-## Supabase
-Project ref: `kufgwluxlvddabrdnljn` (EU Central).
+## Connected Supabase project
+Project ref: `kufgwluxlvddabrdnljn` (EU Central, PostgreSQL 17).
 
-The initial database migration is applied to the connected Supabase project. Keep future schema changes in `supabase/migrations` and deploy through reviewed migrations.
+The initial database foundation is deployed remotely. The remote migration history must still be captured as version-controlled SQL in `supabase/migrations` before a clean rebuild can be reproduced from this repository.
 
-### Environment
-Copy `.env.example` to `.env.local` and provide the Supabase project URL and publishable key. Never expose a service-role/secret key in browser code.
+## Environment
+Copy `.env.example` to `.env.local` and set the Supabase project URL and publishable key. Never expose a Supabase secret/service-role key in browser code.
 
-### Local development
+## Local development
 ```bash
 npm install
 npm run dev
 ```
 
-### Verification
+## Verification
 ```bash
 npm run lint
 npm run typecheck
 npm run build
 ```
 
-## Initial security model
-New Auth users receive the Observer role by a database trigger. Elevated role grants are guarded by RLS and the Super Admin role has a database uniqueness constraint. Authorization is capability-based and scoped to department/campus assignments.
+A CI workflow is defined under `.github/workflows/ci.yml`; it has not yet completed a run. A package lockfile still needs to be generated and committed.
 
-**Bootstrap:** the first Super Admin must be provisioned through a controlled operator-only database process after verifying the intended Auth user ID. Do not expose a public bootstrap endpoint. The unique index prevents a second active Super Admin.
+## First Super Admin
+There is intentionally no public bootstrap endpoint or hardcoded credential. Follow [the controlled bootstrap runbook](docs/SUPER_ADMIN_BOOTSTRAP.md) after registering and verifying the intended account.
 
-## Product modules
-Dashboard, ideas board and submission, research resources, idea evaluations, projects, deliverables and versions, tasks/dependencies, quality reviews, publication distribution, performance evaluation, campuses, departments, memberships, notifications and audit history.
+## Security
+See [SECURITY_MODEL.md](docs/SECURITY_MODEL.md). RLS is enabled on every public application table. Security advisor reported no findings, but that is not a substitute for real-account RLS/IDOR testing.
 
-## Current delivery status
-The Supabase schema/security foundation is deployed. The repository currently contains the application foundation and architecture documentation; remaining UI workflows, end-to-end authorization tests, storage policies/bucket provisioning and production verification are tracked in `docs/IMPLEMENTATION_STATUS.md`. Do not treat this as production-ready until that checklist is complete.
+## Current scope and limitations
+See [IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). The repository contains a working application foundation and core idea-to-publication workflows, but is not yet a complete production release.
