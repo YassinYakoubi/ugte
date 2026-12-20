@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { LayoutDashboard, Lightbulb, ListTodo, Users, ShieldCheck, ArrowUpRight, FolderKanban, Send, BarChart3, Bell } from "lucide-react";
+import { LayoutDashboard, Lightbulb, ListTodo, Users, ShieldCheck, ArrowUpRight, FolderKanban, Send, BarChart3, Bell, type LucideIcon } from "lucide-react";
 
-const navigation = [
+const navigation: {href:string;label:string;icon:LucideIcon;permission?:string}[] = [
   {href:"/dashboard",label:"Overview",icon:LayoutDashboard},
   {href:"/ideas",label:"Ideas board",icon:Lightbulb},
   {href:"/tasks",label:"My tasks",icon:ListTodo,permission:"tasks.view_assigned"},
