@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { LayoutDashboard, Lightbulb, ListTodo, Users, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { LayoutDashboard, Lightbulb, ListTodo, Users, ShieldCheck, ArrowUpRight, FolderKanban, Send, BarChart3, Bell } from "lucide-react";
 
 const navigation = [
   {href:"/dashboard",label:"Overview",icon:LayoutDashboard},
   {href:"/ideas",label:"Ideas board",icon:Lightbulb},
   {href:"/tasks",label:"My tasks",icon:ListTodo},
   {href:"/organization",label:"Organization",icon:Users},
-  {href:"/reviews",label:"Quality review",icon:ShieldCheck}
+  {href:"/reviews",label:"Quality review",icon:ShieldCheck},\n  {href:"/projects",label:"Content projects",icon:FolderKanban},\n  {href:"/publications",label:"Publications",icon:Send},\n  {href:"/evaluations",label:"Evaluations",icon:BarChart3},\n  {href:"/notifications",label:"Notifications",icon:Bell}
 ];
 export default async function Home() {
   const supabase = await createClient();
