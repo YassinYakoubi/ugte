@@ -14,10 +14,10 @@
     "@supabase/supabase-js": "2.89.0",
     "clsx": "2.1.1",
     "lucide-react": "0.562.0",
-    "next": "16.1.4",
+    "next": "^16.5.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "zod": "4.1.13"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.18",

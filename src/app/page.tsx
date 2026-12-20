@@ -8,13 +8,23 @@ const navigation: {href:string;label:string;icon:LucideIcon;permission?:string}[
   {href:"/ideas",label:"Ideas board",icon:Lightbulb},
   {href:"/tasks",label:"My tasks",icon:ListTodo,permission:"tasks.view_assigned"},
   {href:"/organization",label:"Organization",icon:Users},
-  {href:"/reviews",label:"Quality review",icon:ShieldCheck,permission:"deliverables.review"},\n  {href:"/projects",label:"Content projects",icon:FolderKanban,permission:"projects.access"},\n  {href:"/publications",label:"Publications",icon:Send,permission:"publication.manage"},\n  {href:"/evaluations",label:"Evaluations",icon:BarChart3,permission:"performance.record"},\n  {href:"/notifications",label:"Notifications",icon:Bell}
+  {href:"/reviews",label:"Quality review",icon:ShieldCheck,permission:"deliverables.review"},
+  {href:"/projects",label:"Content projects",icon:FolderKanban,permission:"projects.access"},
+  {href:"/publications",label:"Publications",icon:Send,permission:"publication.manage"},
+  {href:"/evaluations",label:"Evaluations",icon:BarChart3,permission:"performance.record"},
+  {href:"/notifications",label:"Notifications",icon:Bell}
 ];
 export default async function Home() {
   const supabase = await createClient();
   const {data:{user}} = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const {data:profile} = await supabase.from("profiles").select("display_name").eq("id",user.id).maybeSingle();\n  const {data:roleRows} = await supabase.from("user_roles").select("role_id").eq("user_id",user.id).is("revoked_at",null);\n  const roleIds = roleRows?.map(r=>r.role_id) ?? ["observer"];\n  const {data:permissionRows} = await supabase.from("role_permissions").select("permission_id").in("role_id",roleIds);\n  const capabilities = new Set(permissionRows?.map(p=>p.permission_id) ?? []);\n  if (roleIds.includes("super_admin") || capabilities.has("ideas.manage") || capabilities.has("deliverables.submit") || capabilities.has("tasks.manage_department")) capabilities.add("projects.access");\n  const visibleNavigation = navigation.filter(item=>!item.permission || capabilities.has(item.permission));
+  const {data:profile} = await supabase.from("profiles").select("display_name").eq("id",user.id).maybeSingle();
+  const {data:roleRows} = await supabase.from("user_roles").select("role_id").eq("user_id",user.id).is("revoked_at",null);
+  const roleIds = roleRows?.map(r=>r.role_id) ?? ["observer"];
+  const {data:permissionRows} = await supabase.from("role_permissions").select("permission_id").in("role_id",roleIds);
+  const capabilities = new Set(permissionRows?.map(p=>p.permission_id) ?? []);
+  if (roleIds.includes("super_admin") || capabilities.has("ideas.manage") || capabilities.has("deliverables.submit") || capabilities.has("tasks.manage_department")) capabilities.add("projects.access");
+  const visibleNavigation = navigation.filter(item=>!item.permission || capabilities.has(item.permission));
   const {count:ideasCount} = await supabase.from("ideas").select("*",{count:"exact",head:true});
   const {count:submittedCount} = await supabase.from("ideas").select("*",{count:"exact",head:true}).eq("status","submitted");
   const {count:taskCount} = await supabase.from("tasks").select("*",{count:"exact",head:true}).eq("assignee_id",user.id).neq("status","completed");
