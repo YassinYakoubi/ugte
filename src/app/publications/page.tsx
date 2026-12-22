@@ -24,6 +24,7 @@ async function createPublication(formData: FormData) {
   });
   if (error) throw new Error(error.message);
   revalidatePath("/publications");
+  revalidatePath("/");
 }
 
 async function publishPublication(formData: FormData) {
@@ -42,6 +43,8 @@ async function publishPublication(formData: FormData) {
   }).eq("id", id);
   if (error) throw new Error(error.message);
   revalidatePath("/publications");
+  revalidatePath("/");
+  revalidatePath("/evaluations");
 }
 
 export default async function Publications() {

@@ -20,6 +20,7 @@ async function recordEvaluation(formData: FormData) {
   const { error } = await supabase.from("performance_evaluations").insert({ project_id, recorded_by: user.id, reach, engagement, feedback, observations, lessons_learned, recommendations });
   if (error) throw new Error(error.message);
   revalidatePath("/evaluations");
+  revalidatePath("/");
 }
 
 export default async function Evaluations() {
@@ -50,6 +51,7 @@ export default async function Evaluations() {
           <textarea name="recommendations" placeholder="Recommendations" rows={2} className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }} />
           <button className="md:col-span-2 justify-self-start rounded-lg px-4 py-2 text-sm font-semibold text-black" style={{ background: "var(--accent)" }}>Save evaluation</button>
         </form>
+        {projects.error ? <p className="mt-3 text-xs text-red-400">Projects could not be loaded: {projects.error.message}</p> : !projects.data?.length ? <p className="muted mt-3 text-xs">No content projects are available yet. An approved idea creates its project when it enters Production. Publish project content before recording its evaluation.</p> : null}
       </section>
       {records.data?.length ? (
         <div className="space-y-3">

@@ -2,3 +2,19 @@
 :root{color-scheme:dark;--bg:#171717;--surface:#202020;--elevated:#292929;--border:#383838;--text:#f5f3ef;--muted:#a3a3a3;--accent:#ffb943}
 [data-theme="light"]{color-scheme:light;--bg:#f5f3ef;--surface:#fff;--elevated:#fff;--border:#dedbd5;--text:#202020;--muted:#696969;--accent:#a96800}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}button,input,textarea,select{font:inherit}a{color:inherit;text-decoration:none}.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px}.muted{color:var(--muted)}.accent{color:var(--accent)}
+
+.workflow-shell{display:flex;flex-direction:column;height:calc(100dvh - 24px);min-height:420px;max-height:calc(100dvh - 24px)}
+.workflow-viewport{flex:1;min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--border) var(--surface)}
+.workflow-board{height:100%;min-height:0}
+.workflow-stage{position:relative;flex:0 0 280px;height:100%;min-height:0;max-height:none}
+.workflow-stage-items{flex:1;min-height:0;max-height:none}
+.workflow-stage-arrow{position:absolute;z-index:2;right:-14px;top:50%;width:16px;color:var(--accent);font-size:18px;line-height:1;text-align:center;pointer-events:none}
+.workflow-board[data-density="overview"] .workflow-stage{flex-basis:220px}
+.workflow-board[data-density="detailed"] .workflow-stage{flex-basis:340px}
+.workflow-board .workflow-stage-collapsed{flex-basis:58px}
+.workflow-board .workflow-stage-collapsed>header{height:100%;min-height:260px;flex-direction:column;align-items:center}
+.workflow-board .workflow-stage-collapsed>header>div:first-child{writing-mode:vertical-rl}
+.workflow-board .workflow-stage-collapsed>header>div:last-child{flex-direction:column}
+.workflow-card{min-height:120px}
+option{background:var(--surface);color:var(--text)}
+@media(max-width:767px){.workflow-shell{height:calc(100dvh - 76px);min-height:360px;max-height:none}.workflow-viewport{min-height:0}.workflow-stage{flex-basis:100%;height:100%;max-height:none}.workflow-stage-items{min-height:0}.workflow-stage-arrow{display:none}.workflow-board{width:100%;height:100%;transform:none!important}.workflow-board .workflow-stage-collapsed{flex-basis:100%}}

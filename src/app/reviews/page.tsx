@@ -17,6 +17,10 @@ async function submitReview(formData: FormData) {
   const { error } = await supabase.from("quality_reviews").insert({ deliverable_id: d.id, version_id: v.id, reviewer_id: user.id, decision, comments, checklist: [] });
   if (error) throw new Error(error.message);
   revalidatePath("/reviews");
+  revalidatePath("/");
+  revalidatePath("/projects");
+  revalidatePath("/publications");
+  revalidatePath("/evaluations");
 }
 
 export default async function Reviews() {

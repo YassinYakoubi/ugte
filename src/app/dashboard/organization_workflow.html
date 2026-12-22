@@ -1,0 +1,1957 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UGTE — Organization Workflow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB943',
+        'on-primary': '#171717',
+        'primary-container': '#332610',
+        'on-primary-container': '#FFB943',
+        'secondary': '#A3A3A3',
+        'on-secondary': '#171717',
+        'secondary-container': '#292929',
+        'on-secondary-container': '#F5F3EF',
+        'tertiary': '#FFB943',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#292929',
+        'on-tertiary-container': '#FFB943',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#143321',
+        'on-success-container': '#86EFAC',
+        'warning': '#FFB943',
+        'on-warning': '#171717',
+        'warning-container': '#332610',
+        'on-warning-container': '#FFD280',
+        'error': '#F87171',
+        'on-error': '#171717',
+        'error-container': '#3B1515',
+        'on-error-container': '#FCA5A5',
+        'info': '#60A5FA',
+        'on-info': '#171717',
+        'info-container': '#172A40',
+        'on-info-container': '#93C5FD',
+        'background': '#171717',
+        'on-background': '#F5F3EF',
+        'surface': '#171717',
+        'surface-dim': '#121212',
+        'surface-bright': '#292929',
+        'surface-container-lowest': '#202020',
+        'surface-container-low': '#1B1B1B',
+        'surface-container': '#252525',
+        'surface-container-high': '#292929',
+        'surface-container-highest': '#323232',
+        'on-surface': '#F5F3EF',
+        'surface-variant': '#292929',
+        'on-surface-variant': '#A3A3A3',
+        'outline': '#787878',
+        'outline-variant': '#383838',
+        'inverse-surface': '#F5F3EF',
+        'inverse-on-surface': '#171717',
+        'inverse-primary': '#A96800',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '13px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    /* Isolated UGTE Design Variables — Dark Mode (Default) */
+    :root {
+      --bg: #171717;
+      --surface: #202020;
+      --surface-low: #1B1B1B;
+      --elevated: #292929;
+      --border: #383838;
+      --text: #f5f3ef;
+      --muted: #a3a3a3;
+      --accent: #ffb943;
+      --on-accent: #171717;
+      --ugte-border: var(--border);
+      --ugte-secondary: var(--muted);
+      --ugte-surface-muted: var(--elevated);
+      --ugte-primary: var(--accent);
+    }
+
+    /* Light Mode ([data-theme="light"]) */
+    [data-theme="light"] {
+      --bg: #f5f3ef;
+      --surface: #ffffff;
+      --surface-low: #efece6;
+      --elevated: #e8e4dc;
+      --border: #dedbd5;
+      --text: #202020;
+      --muted: #696969;
+      --accent: #a96800;
+      --on-accent: #ffffff;
+      --ugte-border: var(--border);
+      --ugte-secondary: var(--muted);
+      --ugte-surface-muted: var(--elevated);
+      --ugte-primary: var(--accent);
+    }
+
+    [data-theme="light"] .bg-surface { background-color: var(--bg) !important; }
+    [data-theme="light"] .bg-surface-container-lowest { background-color: var(--surface) !important; }
+    [data-theme="light"] .bg-surface-container-low { background-color: var(--surface-low) !important; }
+    [data-theme="light"] .bg-surface-container,
+    [data-theme="light"] .bg-surface-container-high { background-color: var(--elevated) !important; }
+    [data-theme="light"] .text-on-surface { color: var(--text) !important; }
+    [data-theme="light"] .text-on-surface-variant { color: var(--muted) !important; }
+    [data-theme="light"] .border-outline-variant { border-color: var(--border) !important; }
+    [data-theme="light"] .bg-primary { background-color: var(--accent) !important; }
+    [data-theme="light"] .text-on-primary { color: var(--on-accent) !important; }
+    [data-theme="light"] .text-primary { color: var(--accent) !important; }
+    [data-theme="light"] .border-primary { border-color: var(--accent) !important; }
+    [data-theme="light"] .bg-primary-container { background-color: #fef3dc !important; }
+    [data-theme="light"] .text-on-primary-container { color: #693c00 !important; }
+    [data-theme="light"] .bg-secondary-container { background-color: #e8e4dc !important; }
+    [data-theme="light"] .text-on-secondary-container { color: #202020 !important; }
+    [data-theme="light"] .bg-error-container { background-color: #ffdad6 !important; }
+    [data-theme="light"] .text-on-error-container { color: #93000a !important; }
+    [data-theme="light"] .bg-warning-container { background-color: #fef3dc !important; }
+    [data-theme="light"] .text-on-warning-container { color: #693c00 !important; }
+    [data-theme="light"] .bg-success-container { background-color: #e3f5eb !important; }
+    [data-theme="light"] .text-on-success-container { color: #0e4d2b !important; }
+    [data-theme="light"] .bg-info-container { background-color: #e4f2fb !important; }
+    [data-theme="light"] .text-on-info-container { color: #103d5b !important; }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* Custom subtle scrollbars for independent stage columns */
+    .stage-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .stage-scroll::-webkit-scrollbar-track { background: transparent; }
+    .stage-scroll::-webkit-scrollbar-thumb { background: var(--ugte-border); border-radius: 9999px; }
+    .stage-scroll::-webkit-scrollbar-thumb:hover { background: var(--ugte-secondary); }
+
+    .board-viewport::-webkit-scrollbar { height: 8px; width: 8px; }
+    .board-viewport::-webkit-scrollbar-track { background: var(--ugte-surface-muted); }
+    .board-viewport::-webkit-scrollbar-thumb { background: var(--ugte-border); border-radius: 9999px; }
+
+    /* Panning cursor states */
+    .pan-ready { cursor: grab; }
+    .pan-active { cursor: grabbing; user-select: none; }
+
+    /* Information-density levels driven by board data-density attribute */
+    #workflow-board[data-density="overview"] .stage-col {
+      width: 220px;
+      min-width: 220px;
+    }
+    #workflow-board[data-density="normal"] .stage-col {
+      width: 288px;
+      min-width: 288px;
+    }
+    #workflow-board[data-density="detailed"] .stage-col {
+      width: 344px;
+      min-width: 344px;
+    }
+
+    #workflow-board .stage-col.is-collapsed {
+      width: 56px !important;
+      min-width: 56px !important;
+    }
+
+    /* Density visibility rules */
+    #workflow-board[data-density="overview"] .density-normal-only,
+    #workflow-board[data-density="overview"] .density-detailed-only {
+      display: none;
+    }
+    #workflow-board[data-density="normal"] .density-detailed-only {
+      display: none;
+    }
+    #workflow-board[data-density="overview"] .wf-card {
+      padding: 8px 10px;
+      gap: 4px;
+    }
+    #workflow-board[data-density="overview"] .wf-card-title {
+      font-size: 12px;
+      line-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Focused stage mode */
+    #workflow-board.has-focused-stage .stage-col:not(.is-focused) {
+      opacity: 0.42;
+    }
+    #workflow-board.has-focused-stage .stage-col.is-focused {
+      width: 440px !important;
+      min-width: 440px !important;
+      border-color: var(--ugte-primary);
+    }
+
+    /* Vertical label for collapsed stages */
+    .vertical-stage-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COMPACT DASHBOARD HEADER -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-gutter-lg lg:px-page-margin py-gutter-md shrink-0 z-20">
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Top Row: Title, Active Counts, View Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-baseline gap-x-gutter-md gap-y-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary text-on-primary font-headline text-label-lg" aria-hidden="true">U</span>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Organization Workflow</h1>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hidden md:block">
+              Lifecycle movement of organizational ideas and content projects across stages
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Active Count Pill -->
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <span id="hdr-active-count" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">39 active</span>
+            </div>
+
+            <!-- Blocked / Overdue Indicator -->
+            <button id="btn-filter-attention" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-error-container text-on-error-container border border-outline-variant hover:opacity-90 transition-opacity duration-state-change" title="Filter to blocked or overdue items">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+              <span id="hdr-attention-count" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">6 blocked / overdue</span>
+            </button>
+
+            <!-- View Switcher: All Work | Ideas | Content Projects -->
+            <div role="tablist" aria-label="Work type filter" class="inline-flex items-center p-gutter-2xs rounded-sm bg-surface-container border border-outline-variant">
+              <button type="button" role="tab" aria-selected="true" data-view-mode="all" class="view-switch-btn px-gutter-md py-gutter-xs rounded-xs bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">All Work</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-view-mode="idea" class="view-switch-btn px-gutter-md py-gutter-xs rounded-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Ideas</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-view-mode="project" class="view-switch-btn px-gutter-md py-gutter-xs rounded-xs text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Content Projects</span>
+              </button>
+            </div>
+
+            <!-- Theme Toggle (Dark Default <-> Light) -->
+            <button id="btn-theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle Dark / Light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+              <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Compact Search & Filter Bar -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Searchbar -->
+          <div class="relative flex-1 min-w-[200px] max-w-xs">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-variant absolute left-gutter-sm top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="filter-search" type="search" aria-label="Search ideas and content projects" placeholder="Search title, ID, owner, or tag..." class="w-full pl-8 pr-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <!-- Department Filter -->
+          <select id="filter-department" aria-label="Filter by department" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Departments</option>
+            <option value="Academic Affairs">Academic Affairs</option>
+            <option value="Communications">Communications</option>
+            <option value="Digital Learning">Digital Learning</option>
+            <option value="Facilities &amp; Ops">Facilities &amp; Ops</option>
+            <option value="Research &amp; Grants">Research &amp; Grants</option>
+            <option value="Student Life">Student Life</option>
+          </select>
+
+          <!-- Campus Filter -->
+          <select id="filter-campus" aria-label="Filter by campus" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Campuses</option>
+            <option value="North Campus">North Campus</option>
+            <option value="Downtown Hub">Downtown Hub</option>
+            <option value="Westside Tech">Westside Tech</option>
+            <option value="Online / Global">Online / Global</option>
+          </select>
+
+          <!-- Date Range Filter -->
+          <select id="filter-date" aria-label="Filter by date range" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Dates</option>
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="quarter">This Quarter</option>
+          </select>
+
+          <!-- Workflow Status Filter -->
+          <select id="filter-status" aria-label="Filter by workflow status" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Statuses</option>
+            <option value="on_track">On Track</option>
+            <option value="awaiting_review">Awaiting Review</option>
+            <option value="needs_revision">Needs Revision</option>
+            <option value="overdue">Overdue</option>
+            <option value="blocked">Blocked</option>
+          </select>
+
+          <button id="btn-clear-filters" type="button" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-label-md text-primary hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">filter_alt_off</span>
+            <span data-design-text-token="label-md">Reset filters</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- COMPACT SUMMARY STRIP & OTHER STATUSES TRIGGER -->
+    <section aria-label="Workflow summary metrics" class="bg-surface-container-low border-b border-outline-variant px-gutter-lg lg:px-page-margin py-gutter-sm shrink-0">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-x-gutter-xl gap-y-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Ideas</span>
+            <span id="sum-ideas" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface tabular-nums">9</span>
+          </div>
+          <div class="w-px h-4 bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Projects</span>
+            <span id="sum-projects" data-design-text-token="title-sm" class="font-title text-title-sm text-primary tabular-nums">26</span>
+          </div>
+          <div class="w-px h-4 bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Awaiting Review</span>
+            <span id="sum-review" data-design-text-token="title-sm" class="font-title text-title-sm text-warning tabular-nums">8</span>
+          </div>
+          <div class="w-px h-4 bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Overdue</span>
+            <span id="sum-overdue" data-design-text-token="title-sm" class="font-title text-title-sm text-error tabular-nums">4</span>
+          </div>
+          <div class="w-px h-4 bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Completed</span>
+            <span id="sum-completed" data-design-text-token="title-sm" class="font-title text-title-sm text-success tabular-nums">4</span>
+          </div>
+        </div>
+
+        <!-- Secondary Alternative Statuses Trigger -->
+        <button id="btn-other-statuses" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-secondary text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Other statuses</span>
+          <span id="other-status-total" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded-xs bg-surface-container text-on-surface-variant tabular-nums">5</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- MOBILE STAGE SELECTOR (Visible only on <768px) -->
+    <div class="md:hidden bg-surface-container-lowest border-b border-outline-variant px-gutter-lg py-gutter-sm shrink-0">
+      <label for="mobile-stage-select" class="sr-only">Select workflow stage</label>
+      <div class="flex items-center gap-gutter-sm">
+        <select id="mobile-stage-select" class="flex-1 px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant text-title-sm text-on-surface">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+    </div>
+
+    <!-- MAIN WORKFLOW WORKSPACE -->
+    <main class="relative flex-1 flex flex-col overflow-hidden bg-surface">
+
+      <!-- Stage Minimap / Quick-Jump Bar (Desktop & Tablet) -->
+      <div class="hidden md:flex items-center justify-between gap-gutter-md px-gutter-lg lg:px-page-margin py-gutter-xs bg-surface border-b border-outline-variant shrink-0">
+        <nav aria-label="Workflow stage minimap" id="stage-minimap" class="flex items-center gap-gutter-xs overflow-x-auto py-gutter-2xs">
+          <!-- Populated by JS -->
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="focus-indicator" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-xs bg-secondary-container text-on-secondary-container text-label-md">
+            <span id="focus-stage-name">Focused</span>
+            <button id="btn-clear-focus" type="button" class="hover:text-primary font-semibold ml-1" aria-label="Exit stage focus">Exit</button>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hidden xl:inline">
+            Drag background to pan · Ctrl+Scroll to zoom
+          </span>
+        </div>
+      </div>
+
+      <!-- Horizontal Zoomable & Pannable Board Viewport -->
+      <div id="board-viewport" class="board-viewport pan-ready flex-1 overflow-x-auto overflow-y-hidden px-gutter-lg lg:px-page-margin py-gutter-lg relative">
+        <div id="workflow-board" data-density="normal" class="flex items-stretch gap-gutter-md min-h-[540px] lg:h-[calc(1024px-235px)] transition-opacity duration-state-change" data-stitch-vh="lg:h-[calc(1024px-235px)]===lg:h-[calc(100vh-235px)]">
+          <!-- Stages & Transition Gate rendered by JS -->
+        </div>
+      </div>
+
+      <!-- FLOATING ZOOM & DENSITY CONTROLS (Desktop & Tablet) -->
+      <div aria-label="Board zoom and density controls" class="hidden md:flex items-center gap-gutter-sm fixed bottom-gutter-lg right-gutter-lg z-30 bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-xs shadow-lg">
+        <!-- Density Level Indicator Pills -->
+        <div class="flex items-center gap-gutter-2xs pr-gutter-sm border-r border-outline-variant" role="group" aria-label="Information density level">
+          <button type="button" data-density-preset="overview" data-zoom-target="65" class="density-pill px-gutter-sm py-gutter-2xs rounded-xs text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Overview</button>
+          <button type="button" data-density-preset="normal" data-zoom-target="100" class="density-pill px-gutter-sm py-gutter-2xs rounded-xs text-label-md bg-primary text-on-primary transition-colors">Normal</button>
+          <button type="button" data-density-preset="detailed" data-zoom-target="125" class="density-pill px-gutter-sm py-gutter-2xs rounded-xs text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Detailed</button>
+        </div>
+
+        <!-- Zoom Step Controls -->
+        <div class="flex items-center gap-gutter-xs">
+          <button id="btn-zoom-out" type="button" aria-label="Zoom out" class="w-7 h-7 inline-flex items-center justify-center rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">remove</span>
+          </button>
+          <span id="zoom-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface w-11 text-center tabular-nums">100%</span>
+          <button id="btn-zoom-in" type="button" aria-label="Zoom in" class="w-7 h-7 inline-flex items-center justify-center rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+          </button>
+        </div>
+
+        <div class="w-px h-4 bg-outline-variant" aria-hidden="true"></div>
+
+        <button id="btn-fit-screen" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-xs text-label-md text-on-surface hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">fit_screen</span>
+          <span data-design-text-token="label-md">Fit</span>
+        </button>
+
+        <button id="btn-reset-zoom" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-xs text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-md">Reset</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- OTHER STATUSES SECONDARY PANEL (On Hold, Rejected, Canceled) -->
+    <div id="other-statuses-modal" hidden class="fixed inset-0 z-40 flex items-center justify-center bg-on-surface/25 p-gutter-lg">
+      <div role="dialog" aria-modal="true" aria-labelledby="other-statuses-title" class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-xl w-full max-w-2xl max-h-[819px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[819px]===max-h-[80vh]">
+        <header class="flex items-center justify-between px-gutter-xl py-gutter-md border-b border-outline-variant bg-surface-container-low">
+          <div>
+            <h2 id="other-statuses-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Other Statuses (Non-Sequential)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Items placed On Hold, Rejected during Selection/Review, or Canceled</p>
+          </div>
+          <button id="btn-close-other" type="button" aria-label="Close other statuses panel" class="w-8 h-8 inline-flex items-center justify-center rounded-sm text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </header>
+
+        <!-- Sub-tabs for On Hold, Rejected, Canceled -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm border-b border-outline-variant bg-surface">
+          <button type="button" data-alt-tab="all" class="alt-tab-btn px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md">All (5)</button>
+          <button type="button" data-alt-tab="on_hold" class="alt-tab-btn px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-md">On Hold (2)</button>
+          <button type="button" data-alt-tab="rejected" class="alt-tab-btn px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-md">Rejected (2)</button>
+          <button type="button" data-alt-tab="canceled" class="alt-tab-btn px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-md">Canceled (1)</button>
+        </div>
+
+        <div id="other-statuses-list" class="p-gutter-xl overflow-y-auto flex flex-col gap-gutter-sm stage-scroll">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT-SIDE DETAIL INSPECTION DRAWER -->
+    <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/15 transition-opacity"></div>
+    <aside id="detail-drawer" hidden data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-item-title" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-surface-container-lowest border-l border-outline-variant shadow-2xl flex flex-col overflow-hidden">
+      <header class="flex items-start justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-outline-variant bg-surface-container-low shrink-0">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="drawer-item-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">PRJ-218</span>
+            <span id="drawer-item-type" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-2xs rounded-xs bg-secondary-container text-on-secondary-container">Content Project</span>
+            <span id="drawer-item-status" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-2xs rounded-xs bg-info-container text-on-info-container">In Production</span>
+          </div>
+          <h2 id="drawer-item-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface text-balance">Title</h2>
+        </div>
+        <button id="btn-close-drawer" type="button" aria-label="Close detail drawer" class="w-8 h-8 inline-flex items-center justify-center rounded-sm text-on-surface-variant hover:bg-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </header>
+
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-xl flex flex-col gap-gutter-xl stage-scroll">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <footer class="px-gutter-xl py-gutter-md border-t border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-md shrink-0">
+        <span id="drawer-last-activity" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Updated 2d ago</span>
+        <button id="btn-open-record" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary hover:bg-primary-container transition-colors">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Full Record</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- NON-INTRUSIVE ACTION TOAST -->
+    <div id="action-toast" hidden role="status" class="fixed bottom-gutter-lg left-gutter-lg z-50 bg-inverse-surface text-inverse-on-surface px-gutter-lg py-gutter-sm rounded-sm shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[16px] text-inverse-primary" aria-hidden="true">info</span>
+      <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm">Opening record...</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. WORKFLOW STAGES DEFINITION
+      // =========================================================================
+      const STAGES = [
+        { id: 'idea_intake',     name: 'Idea Intake',     phase: 'idea',    desc: 'Submitted proposals awaiting initial triage' },
+        { id: 'selection',       name: 'Selection',       phase: 'idea',    desc: 'Assessed for approval into Content Projects' },
+        { id: 'production',      name: 'Production',      phase: 'project', desc: 'Active deliverables, tasks, and versioning' },
+        { id: 'quality_review',  name: 'Quality Review',  phase: 'project', desc: 'Version-specific peer & lead review' },
+        { id: 'publication',     name: 'Publication',     phase: 'project', desc: 'Readiness criteria & release scheduling' },
+        { id: 'evaluation',      name: 'Evaluation',      phase: 'project', desc: 'Post-release performance & impact records' },
+        { id: 'completed',       name: 'Completed',       phase: 'project', desc: 'Closed after publication & evaluation' }
+      ];
+
+      // =========================================================================
+      // 2. REALISTIC ORGANIZATIONAL SAMPLE DATA
+      // =========================================================================
+      const WORK_ITEMS = [
+        // --- IDEA INTAKE (4) ---
+        {
+          id: 'IDEA-112', type: 'idea', stage: 'idea_intake',
+          title: 'Interactive Campus Accessibility Map',
+          description: 'Dynamic wayfinding layer highlighting step-free routes, elevator outages, and sensory-quiet zones across all buildings.',
+          owner: 'Elena Rostova', ownerInitials: 'ER', department: 'Facilities & Ops', campus: 'North Campus',
+          createdDate: 'Dec 18, 2026', daysAgo: 4, deadline: 'Dec 29, 2026', priority: 'High',
+          statusKey: 'on_track', statusLabel: 'Submitted',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Dec 18, 2026', label: 'Idea submitted by Elena Rostova', actor: 'Elena Rostova' },
+            { date: 'Dec 19, 2026', label: 'Tagged for Facilities & Ops intake triage', actor: 'Intake Queue' }
+          ]
+        },
+        {
+          id: 'IDEA-113', type: 'idea', stage: 'idea_intake',
+          title: 'Faculty Grant Writing Micro-Modules',
+          description: 'Short self-paced video and checklist modules helping junior faculty prepare federal grant narratives.',
+          owner: 'Dr. Marcus Vance', ownerInitials: 'MV', department: 'Research & Grants', campus: 'Downtown Hub',
+          createdDate: 'Dec 17, 2026', daysAgo: 5, deadline: 'Jan 05, 2027', priority: 'Medium',
+          statusKey: 'on_track', statusLabel: 'Submitted',
+          lastActivity: 'Dec 17, 2026',
+          history: [
+            { date: 'Dec 17, 2026', label: 'Idea submitted by Dr. Marcus Vance', actor: 'Dr. Marcus Vance' }
+          ]
+        },
+        {
+          id: 'IDEA-114', type: 'idea', stage: 'idea_intake',
+          title: 'Peer Mentorship Matching Playbook',
+          description: 'Structured guide and intake template for pairing incoming transfer students with senior department mentors.',
+          owner: 'Priya Nair', ownerInitials: 'PN', department: 'Student Life', campus: 'Westside Tech',
+          createdDate: 'Dec 15, 2026', daysAgo: 7, deadline: 'Jan 08, 2027', priority: 'Medium',
+          statusKey: 'on_track', statusLabel: 'In Triage',
+          lastActivity: 'Dec 16, 2026',
+          history: [
+            { date: 'Dec 15, 2026', label: 'Idea submitted by Priya Nair', actor: 'Priya Nair' },
+            { date: 'Dec 16, 2026', label: 'Assigned to Student Life coordinator', actor: 'Triage Bot' }
+          ]
+        },
+        {
+          id: 'IDEA-115', type: 'idea', stage: 'idea_intake',
+          title: 'Quarterly Alumni Research Digest',
+          description: 'Curated quarterly briefing summarizing breakthrough lab publications for external industry partners.',
+          owner: 'Hannah Kim', ownerInitials: 'HK', department: 'Communications', campus: 'Online / Global',
+          createdDate: 'Dec 12, 2026', daysAgo: 10, deadline: 'Jan 12, 2027', priority: 'Low',
+          statusKey: 'on_track', statusLabel: 'Submitted',
+          lastActivity: 'Dec 12, 2026',
+          history: [
+            { date: 'Dec 12, 2026', label: 'Idea submitted by Hannah Kim', actor: 'Hannah Kim' }
+          ]
+        },
+
+        // --- SELECTION (5, including 2 waiting too long as bottleneck cues) ---
+        {
+          id: 'IDEA-104', type: 'idea', stage: 'selection',
+          title: 'Student Orientation Microsite Redesign',
+          description: 'Unified onboarding portal for incoming fall cohort with campus-specific checklists and advising links.',
+          owner: 'Daniel Okafor', ownerInitials: 'DO', department: 'Student Life', campus: 'North Campus',
+          createdDate: 'Nov 28, 2026', daysAgo: 24, deadline: 'Dec 24, 2026', priority: 'High',
+          statusKey: 'awaiting_review', statusLabel: 'Waiting 24d', bottleneckCue: 'Waiting > 14d in Selection',
+          lastActivity: 'Dec 10, 2026',
+          history: [
+            { date: 'Nov 28, 2026', label: 'Submitted to Idea Intake', actor: 'Daniel Okafor' },
+            { date: 'Dec 02, 2026', label: 'Moved to Selection committee', actor: 'L. Gomez' },
+            { date: 'Dec 10, 2026', label: 'Budget scope comments added', actor: 'Selection Board' }
+          ]
+        },
+        {
+          id: 'IDEA-106', type: 'idea', stage: 'selection',
+          title: 'AI Academic Integrity Policy Guide',
+          description: 'Clear syllabus templates and citation guidelines for generative tools across undergraduate seminars.',
+          owner: 'Prof. Claire Lin', ownerInitials: 'CL', department: 'Academic Affairs', campus: 'Online / Global',
+          createdDate: 'Dec 01, 2026', daysAgo: 21, deadline: 'Dec 23, 2026', priority: 'High',
+          statusKey: 'awaiting_review', statusLabel: 'Waiting 21d', bottleneckCue: 'Waiting > 14d in Selection',
+          lastActivity: 'Dec 14, 2026',
+          history: [
+            { date: 'Dec 01, 2026', label: 'Submitted to Idea Intake', actor: 'Prof. Claire Lin' },
+            { date: 'Dec 04, 2026', label: 'Advanced to Selection review', actor: 'Academic Council' }
+          ]
+        },
+        {
+          id: 'IDEA-108', type: 'idea', stage: 'selection',
+          title: 'Lab Safety Onboarding Video Series',
+          description: 'Three-part mandatory safety briefing for wet-lab and cleanroom student researchers.',
+          owner: 'Tomasz Kowalski', ownerInitials: 'TK', department: 'Facilities & Ops', campus: 'Westside Tech',
+          createdDate: 'Dec 10, 2026', daysAgo: 12, deadline: 'Dec 30, 2026', priority: 'Medium',
+          statusKey: 'needs_revision', statusLabel: 'Returned for Revision',
+          lastActivity: 'Dec 18, 2026',
+          history: [
+            { date: 'Dec 10, 2026', label: 'Submitted to Idea Intake', actor: 'Tomasz Kowalski' },
+            { date: 'Dec 18, 2026', label: 'Returned for equipment scope clarification', actor: 'EHS Review' }
+          ]
+        },
+        {
+          id: 'IDEA-109', type: 'idea', stage: 'selection',
+          title: 'Hybrid Classroom Audio Best Practices',
+          description: 'Quick-reference visual guide for instructors running dual-mode seminars.',
+          owner: 'Nadia Al-Mansoor', ownerInitials: 'NA', department: 'Digital Learning', campus: 'Downtown Hub',
+          createdDate: 'Dec 13, 2026', daysAgo: 9, deadline: 'Jan 04, 2027', priority: 'Medium',
+          statusKey: 'on_track', statusLabel: 'In Discussion',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Dec 13, 2026', label: 'Submitted to Idea Intake', actor: 'Nadia Al-Mansoor' },
+            { date: 'Dec 19, 2026', label: 'Positive feasibility check', actor: 'IT Media Team' }
+          ]
+        },
+        {
+          id: 'IDEA-110', type: 'idea', stage: 'selection',
+          title: 'Commencement Volunteer Handbook',
+          description: 'Role assignments, radio protocols, and accessibility escorts for spring ceremonies.',
+          owner: 'Rachel Green', ownerInitials: 'RG', department: 'Communications', campus: 'North Campus',
+          createdDate: 'Dec 16, 2026', daysAgo: 6, deadline: 'Jan 10, 2027', priority: 'Low',
+          statusKey: 'on_track', statusLabel: 'In Discussion',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Dec 16, 2026', label: 'Submitted to Idea Intake', actor: 'Rachel Green' }
+          ]
+        },
+
+        // --- PRODUCTION (14 — deliberately crowded stage for large-volume demo) ---
+        {
+          id: 'PRJ-218', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-079',
+          title: 'Annual Sustainability Report 2026',
+          description: 'Comprehensive organization-wide emissions, energy, and waste reduction report with interactive charts.',
+          owner: 'Sofia Alvarez', ownerInitials: 'SA', contributors: ['ER', 'MK', 'JL'],
+          department: 'Facilities & Ops', campus: 'North Campus',
+          createdDate: 'Nov 10, 2026', daysAgo: 42, deadline: 'Dec 28, 2026', priority: 'High',
+          progress: 72, taskSummary: '5/7 deliverables', version: 'v1.4',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Nov 02, 2026', label: 'IDEA-079 approved by Selection', actor: 'Exec Committee' },
+            { date: 'Nov 10, 2026', label: 'Content Project PRJ-218 created', actor: 'System' },
+            { date: 'Dec 21, 2026', label: 'Uploaded v1.4 data appendix', actor: 'Sofia Alvarez' }
+          ]
+        },
+        {
+          id: 'PRJ-219', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-081',
+          title: 'Spring Enrollment Campaign Kit',
+          description: 'Multi-channel landing pages, email sequences, and regional ad assets for graduate admissions.',
+          owner: 'Marcus Chen', ownerInitials: 'MC', contributors: ['HK', 'RG'],
+          department: 'Communications', campus: 'Online / Global',
+          createdDate: 'Nov 12, 2026', daysAgo: 40, deadline: 'Dec 19, 2026', priority: 'High',
+          progress: 58, taskSummary: '4/7 deliverables', version: 'v1.2',
+          statusKey: 'overdue', statusLabel: 'Overdue', bottleneckCue: 'Milestone 3d overdue',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Nov 12, 2026', label: 'Project PRJ-219 initiated from IDEA-081', actor: 'System' },
+            { date: 'Dec 19, 2026', label: 'Missed copy lock milestone', actor: 'Schedule Monitor' }
+          ]
+        },
+        {
+          id: 'PRJ-220', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-083',
+          title: 'LMS Accessibility Remediation Guide',
+          description: 'Step-by-step WCAG 2.2 compliance checklist and captioning workflow for course designers.',
+          owner: 'Nadia Al-Mansoor', ownerInitials: 'NA', contributors: ['CL', 'PN'],
+          department: 'Digital Learning', campus: 'Online / Global',
+          createdDate: 'Nov 15, 2026', daysAgo: 37, deadline: 'Jan 06, 2027', priority: 'High',
+          progress: 45, taskSummary: '3/6 deliverables', version: 'v1.1',
+          statusKey: 'blocked', statusLabel: 'Blocked', bottleneckCue: 'Awaiting external vendor SDK',
+          lastActivity: 'Dec 18, 2026',
+          history: [
+            { date: 'Nov 15, 2026', label: 'Project PRJ-220 initiated from IDEA-083', actor: 'System' },
+            { date: 'Dec 18, 2026', label: 'Marked Blocked: captioning API update pending', actor: 'Nadia Al-Mansoor' }
+          ]
+        },
+        {
+          id: 'PRJ-221', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-085',
+          title: 'Research Ethics Portal Walkthrough',
+          description: 'Interactive tutorial and FAQ for IRB protocol submissions.',
+          owner: 'Dr. Marcus Vance', ownerInitials: 'MV', contributors: ['TK', 'DO'],
+          department: 'Research & Grants', campus: 'Downtown Hub',
+          createdDate: 'Nov 18, 2026', daysAgo: 34, deadline: 'Jan 09, 2027', priority: 'Medium',
+          progress: 80, taskSummary: '4/5 deliverables', version: 'v1.3',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Nov 18, 2026', label: 'Project PRJ-221 initiated from IDEA-085', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-222', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-088',
+          title: 'Downtown Hub Wayfinding Signage',
+          description: 'Print-ready directional signage and QR directory cards for newly renovated floors 3–5.',
+          owner: 'Elena Rostova', ownerInitials: 'ER', contributors: ['SA'],
+          department: 'Facilities & Ops', campus: 'Downtown Hub',
+          createdDate: 'Nov 20, 2026', daysAgo: 32, deadline: 'Dec 18, 2026', priority: 'High',
+          progress: 64, taskSummary: '7/11 deliverables', version: 'v2.0',
+          statusKey: 'overdue', statusLabel: 'Overdue', bottleneckCue: 'Print proof 4d overdue',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Nov 20, 2026', label: 'Project PRJ-222 initiated from IDEA-088', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-223', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-090',
+          title: 'First-Gen Student Financial Aid Kit',
+          description: 'Plain-language glossary and timeline for FAFSA, work-study, and emergency micro-grants.',
+          owner: 'Priya Nair', ownerInitials: 'PN', contributors: ['DO', 'HK'],
+          department: 'Student Life', campus: 'Westside Tech',
+          createdDate: 'Nov 22, 2026', daysAgo: 30, deadline: 'Jan 14, 2027', priority: 'High',
+          progress: 50, taskSummary: '3/6 deliverables', version: 'v1.0',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Nov 22, 2026', label: 'Project PRJ-223 initiated from IDEA-090', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-224', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-091',
+          title: 'Open Educational Resources Catalog',
+          description: 'Searchable directory of zero-cost textbooks adopted across 40+ undergraduate courses.',
+          owner: 'Prof. Claire Lin', ownerInitials: 'CL', contributors: ['NA', 'MV'],
+          department: 'Academic Affairs', campus: 'North Campus',
+          createdDate: 'Nov 25, 2026', daysAgo: 27, deadline: 'Jan 18, 2027', priority: 'Medium',
+          progress: 40, taskSummary: '2/5 deliverables', version: 'v1.0',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 18, 2026',
+          history: [
+            { date: 'Nov 25, 2026', label: 'Project PRJ-224 initiated from IDEA-091', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-225', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-093',
+          title: 'Cybersecurity Awareness Phishing Drill',
+          description: 'Interactive simulation email templates and post-click educational landing pages.',
+          owner: 'Tomasz Kowalski', ownerInitials: 'TK', contributors: ['MC'],
+          department: 'Digital Learning', campus: 'Online / Global',
+          createdDate: 'Nov 27, 2026', daysAgo: 25, deadline: 'Jan 11, 2027', priority: 'Medium',
+          progress: 70, taskSummary: '5/7 deliverables', version: 'v1.2',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Nov 27, 2026', label: 'Project PRJ-225 initiated from IDEA-093', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-226', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-094',
+          title: 'Westside Robotics Lab Showcase',
+          description: 'Editorial profile, photo essay, and technical spec sheet for the new robotics wing.',
+          owner: 'Hannah Kim', ownerInitials: 'HK', contributors: ['ER', 'TK'],
+          department: 'Communications', campus: 'Westside Tech',
+          createdDate: 'Nov 29, 2026', daysAgo: 23, deadline: 'Jan 15, 2027', priority: 'Low',
+          progress: 35, taskSummary: '2/6 deliverables', version: 'v1.0',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 17, 2026',
+          history: [
+            { date: 'Nov 29, 2026', label: 'Project PRJ-226 initiated from IDEA-094', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-227', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-095',
+          title: 'Graduate Teaching Assistant Handbook',
+          description: 'Updated grading rubrics, office hour norms, and escalation procedures for new TAs.',
+          owner: 'Prof. Claire Lin', ownerInitials: 'CL', contributors: ['DO'],
+          department: 'Academic Affairs', campus: 'North Campus',
+          createdDate: 'Dec 02, 2026', daysAgo: 20, deadline: 'Jan 05, 2027', priority: 'Medium',
+          progress: 55, taskSummary: '3/5 deliverables', version: 'v1.1',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Dec 02, 2026', label: 'Project PRJ-227 initiated from IDEA-095', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-228', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-097',
+          title: 'Campus Shuttle Real-Time Guide',
+          description: 'Mobile-first route schedule and live stop QR posters for winter term.',
+          owner: 'Elena Rostova', ownerInitials: 'ER', contributors: ['SA', 'PN'],
+          department: 'Facilities & Ops', campus: 'North Campus',
+          createdDate: 'Dec 04, 2026', daysAgo: 18, deadline: 'Jan 03, 2027', priority: 'Medium',
+          progress: 60, taskSummary: '3/5 deliverables', version: 'v1.1',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Dec 04, 2026', label: 'Project PRJ-228 initiated from IDEA-097', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-229', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-099',
+          title: 'Sponsored Research IP Primer',
+          description: 'Concise legal & tech-transfer overview for industry-funded lab agreements.',
+          owner: 'Dr. Marcus Vance', ownerInitials: 'MV', contributors: ['CL'],
+          department: 'Research & Grants', campus: 'Downtown Hub',
+          createdDate: 'Dec 06, 2026', daysAgo: 16, deadline: 'Dec 20, 2026', priority: 'High',
+          progress: 42, taskSummary: '2/5 deliverables', version: 'v1.0',
+          statusKey: 'overdue', statusLabel: 'Overdue', bottleneckCue: 'Legal review 2d overdue',
+          lastActivity: 'Dec 18, 2026',
+          history: [
+            { date: 'Dec 06, 2026', label: 'Project PRJ-229 initiated from IDEA-099', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-230', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-100',
+          title: 'Winter Wellness & Counseling Portal',
+          description: '24/7 crisis line directory, drop-in hours, and self-guided stress modules.',
+          owner: 'Daniel Okafor', ownerInitials: 'DO', contributors: ['PN', 'RG'],
+          department: 'Student Life', campus: 'Online / Global',
+          createdDate: 'Dec 08, 2026', daysAgo: 14, deadline: 'Jan 07, 2027', priority: 'High',
+          progress: 75, taskSummary: '6/8 deliverables', version: 'v1.2',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Dec 08, 2026', label: 'Project PRJ-230 initiated from IDEA-100', actor: 'System' }
+          ]
+        },
+        {
+          id: 'PRJ-231', type: 'project', stage: 'production', relatedIdeaId: 'IDEA-102',
+          title: 'Data Visualization Standards Deck',
+          description: 'Accessible color palettes and chart templates for institutional research reports.',
+          owner: 'Marcus Chen', ownerInitials: 'MC', contributors: ['NA', 'HK'],
+          department: 'Digital Learning', campus: 'Online / Global',
+          createdDate: 'Dec 10, 2026', daysAgo: 12, deadline: 'Jan 16, 2027', priority: 'Low',
+          progress: 30, taskSummary: '2/6 deliverables', version: 'v1.0',
+          statusKey: 'on_track', statusLabel: 'In Production',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Dec 10, 2026', label: 'Project PRJ-231 initiated from IDEA-102', actor: 'System' }
+          ]
+        },
+
+        // --- QUALITY REVIEW (5) ---
+        {
+          id: 'PRJ-205', type: 'project', stage: 'quality_review', relatedIdeaId: 'IDEA-062',
+          title: 'Undergraduate Degree Audit Guide',
+          description: 'Annotated walkthrough of the new degree progress tracker for academic advisors.',
+          owner: 'Prof. Claire Lin', ownerInitials: 'CL', contributors: ['NA', 'DO'],
+          department: 'Academic Affairs', campus: 'North Campus',
+          createdDate: 'Oct 28, 2026', daysAgo: 55, deadline: 'Dec 26, 2026', priority: 'High',
+          progress: 88, taskSummary: 'v2.1 under review', version: 'v2.1',
+          statusKey: 'awaiting_review', statusLabel: 'Awaiting Review', bottleneckCue: 'v2.1 awaiting peer sign-off',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Nov 03, 2026', label: 'Project PRJ-205 created from IDEA-062', actor: 'System' },
+            { date: 'Dec 15, 2026', label: 'v2.0 returned for registrar terminology fix', actor: 'Reviewer: M. Vance' },
+            { date: 'Dec 20, 2026', label: 'v2.1 submitted for independent Quality Review', actor: 'Prof. Claire Lin' }
+          ]
+        },
+        {
+          id: 'PRJ-208', type: 'project', stage: 'quality_review', relatedIdeaId: 'IDEA-067',
+          title: 'Campus Emergency Alert Playbook',
+          description: 'SMS, siren, and digital signage protocol templates for campus security leads.',
+          owner: 'Sofia Alvarez', ownerInitials: 'SA', contributors: ['ER', 'TK'],
+          department: 'Facilities & Ops', campus: 'Westside Tech',
+          createdDate: 'Nov 02, 2026', daysAgo: 50, deadline: 'Dec 24, 2026', priority: 'High',
+          progress: 90, taskSummary: 'v3.0 under review', version: 'v3.0',
+          statusKey: 'awaiting_review', statusLabel: 'Awaiting Review', bottleneckCue: 'Awaiting safety director',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Nov 02, 2026', label: 'Project PRJ-208 created from IDEA-067', actor: 'System' },
+            { date: 'Dec 21, 2026', label: 'v3.0 submitted to Quality Review', actor: 'Sofia Alvarez' }
+          ]
+        },
+        {
+          id: 'PRJ-211', type: 'project', stage: 'quality_review', relatedIdeaId: 'IDEA-071',
+          title: 'Micro-Credential Badge Framework',
+          description: 'Visual standards and issuer criteria for continuing education digital badges.',
+          owner: 'Nadia Al-Mansoor', ownerInitials: 'NA', contributors: ['MC', 'HK'],
+          department: 'Digital Learning', campus: 'Online / Global',
+          createdDate: 'Nov 05, 2026', daysAgo: 47, deadline: 'Dec 29, 2026', priority: 'Medium',
+          progress: 82, taskSummary: 'v1.5 revision requested', version: 'v1.5',
+          statusKey: 'needs_revision', statusLabel: 'Needs Revision',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Dec 19, 2026', label: 'v1.5 revision requested: metadata schema mismatch', actor: 'Reviewer: R. Green' }
+          ]
+        },
+        {
+          id: 'PRJ-213', type: 'project', stage: 'quality_review', relatedIdeaId: 'IDEA-073',
+          title: 'Donor Impact Briefing 2026',
+          description: 'Executive summary of scholarship endowments and capital project milestones.',
+          owner: 'Rachel Green', ownerInitials: 'RG', contributors: ['HK', 'MV'],
+          department: 'Communications', campus: 'Downtown Hub',
+          createdDate: 'Nov 07, 2026', daysAgo: 45, deadline: 'Dec 27, 2026', priority: 'High',
+          progress: 92, taskSummary: 'v2.0 under review', version: 'v2.0',
+          statusKey: 'awaiting_review', statusLabel: 'Awaiting Review',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Dec 20, 2026', label: 'v2.0 submitted for editorial QA', actor: 'Rachel Green' }
+          ]
+        },
+        {
+          id: 'PRJ-215', type: 'project', stage: 'quality_review', relatedIdeaId: 'IDEA-075',
+          title: 'International Student Visa Checklist',
+          description: 'Pre-arrival I-20, SEVIS, and housing timeline for incoming international cohorts.',
+          owner: 'Priya Nair', ownerInitials: 'PN', contributors: ['DO'],
+          department: 'Student Life', campus: 'North Campus',
+          createdDate: 'Nov 09, 2026', daysAgo: 43, deadline: 'Dec 30, 2026', priority: 'Medium',
+          progress: 85, taskSummary: 'v1.2 under review', version: 'v1.2',
+          statusKey: 'awaiting_review', statusLabel: 'Awaiting Review',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Dec 21, 2026', label: 'v1.2 submitted to International Office QA', actor: 'Priya Nair' }
+          ]
+        },
+
+        // --- PUBLICATION (4) ---
+        {
+          id: 'PRJ-192', type: 'project', stage: 'publication', relatedIdeaId: 'IDEA-051',
+          title: 'Winter Term Academic Calendar Hub',
+          description: 'Official add/drop deadlines, exam windows, and holiday closures across all campuses.',
+          owner: 'Prof. Claire Lin', ownerInitials: 'CL', contributors: ['RG', 'MC'],
+          department: 'Academic Affairs', campus: 'Online / Global',
+          createdDate: 'Oct 10, 2026', daysAgo: 73, deadline: 'Dec 23, 2026', priority: 'High',
+          progress: 96, taskSummary: 'Criteria 4/4 · Ready', version: 'v2.0',
+          statusKey: 'on_track', statusLabel: 'Scheduled Dec 23',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Dec 18, 2026', label: 'Quality Review v2.0 approved', actor: 'Reviewer: D. Okafor' },
+            { date: 'Dec 21, 2026', label: 'All 4 publication criteria verified', actor: 'Release Ops' }
+          ]
+        },
+        {
+          id: 'PRJ-195', type: 'project', stage: 'publication', relatedIdeaId: 'IDEA-054',
+          title: 'Clean Energy Microgrid Case Study',
+          description: 'Technical brief and video tour of the Westside Tech solar-storage installation.',
+          owner: 'Elena Rostova', ownerInitials: 'ER', contributors: ['HK', 'SA'],
+          department: 'Facilities & Ops', campus: 'Westside Tech',
+          createdDate: 'Oct 14, 2026', daysAgo: 69, deadline: 'Dec 26, 2026', priority: 'Medium',
+          progress: 94, taskSummary: 'Criteria 3/4 · Alt-text', version: 'v1.3',
+          statusKey: 'awaiting_review', statusLabel: 'Awaiting Scheduling', bottleneckCue: 'Awaiting release slot',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Dec 20, 2026', label: 'Quality Review passed; awaiting publication slot', actor: 'Comms Desk' }
+          ]
+        },
+        {
+          id: 'PRJ-198', type: 'project', stage: 'publication', relatedIdeaId: 'IDEA-056',
+          title: 'Faculty Sabbatical Application Portal',
+          description: 'Updated 2027 sabbatical guidelines, rubric, and digital submission instructions.',
+          owner: 'Dr. Marcus Vance', ownerInitials: 'MV', contributors: ['CL'],
+          department: 'Research & Grants', campus: 'North Campus',
+          createdDate: 'Oct 18, 2026', daysAgo: 65, deadline: 'Dec 20, 2026', priority: 'High',
+          progress: 95, taskSummary: 'Criteria 3/4 · Evidence', version: 'v1.1',
+          statusKey: 'overdue', statusLabel: 'Overdue', bottleneckCue: 'Publication 2d overdue',
+          lastActivity: 'Dec 19, 2026',
+          history: [
+            { date: 'Dec 19, 2026', label: 'Missing final Provost sign-off attachment', actor: 'Release Ops' }
+          ]
+        },
+        {
+          id: 'PRJ-201', type: 'project', stage: 'publication', relatedIdeaId: 'IDEA-059',
+          title: 'Alumni Mentorship Launch Comms',
+          description: 'Email announcement and social kit for the winter alumni-student pairing cycle.',
+          owner: 'Hannah Kim', ownerInitials: 'HK', contributors: ['PN', 'RG'],
+          department: 'Communications', campus: 'Downtown Hub',
+          createdDate: 'Oct 22, 2026', daysAgo: 61, deadline: 'Dec 28, 2026', priority: 'Medium',
+          progress: 98, taskSummary: 'Criteria 4/4 · Ready', version: 'v1.4',
+          statusKey: 'on_track', statusLabel: 'Scheduled Dec 28',
+          lastActivity: 'Dec 21, 2026',
+          history: [
+            { date: 'Dec 21, 2026', label: 'Scheduled for Dec 28 08:00 UTC dispatch', actor: 'Hannah Kim' }
+          ]
+        },
+
+        // --- EVALUATION (3) ---
+        {
+          id: 'PRJ-178', type: 'project', stage: 'evaluation', relatedIdeaId: 'IDEA-038',
+          title: 'Fall Convocation Digital Program',
+          description: 'Interactive mobile program and livestream hub for 4,200 attendees.',
+          owner: 'Rachel Green', ownerInitials: 'RG', contributors: ['MC', 'HK'],
+          department: 'Communications', campus: 'North Campus',
+          createdDate: 'Sep 12, 2026', daysAgo: 101, deadline: 'Dec 24, 2026', priority: 'Medium',
+          progress: 95, taskSummary: 'Eval 1/2 records', version: 'v1.0',
+          statusKey: 'awaiting_review', statusLabel: 'Evaluation Pending', bottleneckCue: 'Survey summary due',
+          lastActivity: 'Dec 18, 2026',
+          history: [
+            { date: 'Nov 15, 2026', label: 'Published to all campuses', actor: 'Release Ops' },
+            { date: 'Dec 18, 2026', label: 'Analytics record filed; qualitative eval pending', actor: 'Rachel Green' }
+          ]
+        },
+        {
+          id: 'PRJ-181', type: 'project', stage: 'evaluation', relatedIdeaId: 'IDEA-041',
+          title: 'Canvas-to-UGTE Grade Sync Guide',
+          description: 'Instructor documentation and troubleshooting video for automated gradebook sync.',
+          owner: 'Nadia Al-Mansoor', ownerInitials: 'NA', contributors: ['TK'],
+          department: 'Digital Learning', campus: 'Online / Global',
+          createdDate: 'Sep 20, 2026', daysAgo: 93, deadline: 'Dec 27, 2026', priority: 'High',
+          progress: 92, taskSummary: 'Eval 0/2 records', version: 'v1.2',
+          statusKey: 'awaiting_review', statusLabel: 'Evaluation Pending', bottleneckCue: '30-day eval not started',
+          lastActivity: 'Dec 15, 2026',
+          history: [
+            { date: 'Nov 20, 2026', label: 'Published to Faculty Portal', actor: 'Release Ops' }
+          ]
+        },
+        {
+          id: 'PRJ-184', type: 'project', stage: 'evaluation', relatedIdeaId: 'IDEA-044',
+          title: 'Transfer Credit Equivalency Tool',
+          description: 'Self-service course lookup guide for prospective transfer applicants.',
+          owner: 'Daniel Okafor', ownerInitials: 'DO', contributors: ['CL', 'PN'],
+          department: 'Student Life', campus: 'Downtown Hub',
+          createdDate: 'Sep 28, 2026', daysAgo: 85, deadline: 'Dec 30, 2026', priority: 'Medium',
+          progress: 97, taskSummary: 'Eval 1/2 records', version: 'v1.1',
+          statusKey: 'on_track', statusLabel: 'In Evaluation',
+          lastActivity: 'Dec 20, 2026',
+          history: [
+            { date: 'Nov 25, 2026', label: 'Published live', actor: 'Release Ops' },
+            { date: 'Dec 20, 2026', label: '30-day usage metrics logged (1,840 lookups)', actor: 'Daniel Okafor' }
+          ]
+        },
+
+        // --- COMPLETED (4) ---
+        {
+          id: 'PRJ-160', type: 'project', stage: 'completed', relatedIdeaId: 'IDEA-021',
+          title: '2026–2027 Tuition & Fee Transparency Page',
+          description: 'Itemized breakdown and net-price calculator guide for undergraduate and graduate programs.',
+          owner: 'Hannah Kim', ownerInitials: 'HK', contributors: ['RG', 'DO'],
+          department: 'Communications', campus: 'Online / Global',
+          createdDate: 'Aug 14, 2026', daysAgo: 130, deadline: 'Nov 30, 2026', priority: 'High',
+          progress: 100, taskSummary: 'Closed · Verified', version: 'v2.0',
+          statusKey: 'on_track', statusLabel: 'Completed',
+          lastActivity: 'Dec 12, 2026',
+          history: [
+            { date: 'Nov 10, 2026', label: 'Published with all criteria met', actor: 'Release Ops' },
+            { date: 'Dec 12, 2026', label: 'Evaluation completed (4.7/5 clarity score) — Project Closed', actor: 'Hannah Kim' }
+          ]
+        },
+        {
+          id: 'PRJ-164', type: 'project', stage: 'completed', relatedIdeaId: 'IDEA-025',
+          title: 'Westside Lab Hazardous Waste SOP',
+          description: 'Updated disposal labeling and pickup request workflow for chemistry and bio labs.',
+          owner: 'Sofia Alvarez', ownerInitials: 'SA', contributors: ['ER', 'TK'],
+          department: 'Facilities & Ops', campus: 'Westside Tech',
+          createdDate: 'Aug 22, 2026', daysAgo: 122, deadline: 'Dec 05, 2026', priority: 'High',
+          progress: 100, taskSummary: 'Closed · Verified', version: 'v1.4',
+          statusKey: 'on_track', statusLabel: 'Completed',
+          lastActivity: 'Dec 14, 2026',
+          history: [
+            { date: 'Nov 18, 2026', label: 'Published to EHS Portal', actor: 'Release Ops' },
+            { date: 'Dec 14, 2026', label: 'Audit & evaluation records finalized', actor: 'Sofia Alvarez' }
+          ]
+        },
+        {
+          id: 'PRJ-168', type: 'project', stage: 'completed', relatedIdeaId: 'IDEA-029',
+          title: 'Open Access Publishing Fund Guide',
+          description: 'Eligibility and reimbursement instructions for faculty APC fee waivers.',
+          owner: 'Dr. Marcus Vance', ownerInitials: 'MV', contributors: ['CL'],
+          department: 'Research & Grants', campus: 'North Campus',
+          createdDate: 'Sep 01, 2026', daysAgo: 112, deadline: 'Dec 10, 2026', priority: 'Medium',
+          progress: 100, taskSummary: 'Closed · Verified', version: 'v1.1',
+          statusKey: 'on_track', statusLabel: 'Completed',
+          lastActivity: 'Dec 15, 2026',
+          history: [
+            { date: 'Dec 15, 2026', label: 'Evaluation completed — Project Closed', actor: 'Dr. Marcus Vance' }
+          ]
+        },
+        {
+          id: 'PRJ-171', type: 'project', stage: 'completed', relatedIdeaId: 'IDEA-032',
+          title: 'Student Club Treasury Onboarding',
+          description: 'Budgeting templates and reimbursement rules for recognized student organizations.',
+          owner: 'Priya Nair', ownerInitials: 'PN', contributors: ['DO'],
+          department: 'Student Life', campus: 'Downtown Hub',
+          createdDate: 'Sep 05, 2026', daysAgo: 108, deadline: 'Dec 12, 2026', priority: 'Low',
+          progress: 100, taskSummary: 'Closed · Verified', version: 'v1.0',
+          statusKey: 'on_track', statusLabel: 'Completed',
+          lastActivity: 'Dec 16, 2026',
+          history: [
+            { date: 'Dec 16, 2026', label: 'Evaluation completed — Project Closed', actor: 'Priya Nair' }
+          ]
+        },
+
+        // --- ALTERNATIVE STATUSES (5 — Excluded from main sequential workflow) ---
+        {
+          id: 'IDEA-098', type: 'idea', stage: 'other', altStatus: 'on_hold',
+          title: 'VR Campus Tour for International Applicants',
+          description: '360-degree guided campus walkthrough paused pending Q2 equipment budget approval.',
+          owner: 'Marcus Chen', ownerInitials: 'MC', department: 'Communications', campus: 'North Campus',
+          createdDate: 'Nov 19, 2026', daysAgo: 33, deadline: '—', priority: 'Medium',
+          statusKey: 'on_hold', statusLabel: 'On Hold',
+          lastActivity: 'Dec 08, 2026',
+          history: [
+            { date: 'Nov 19, 2026', label: 'Submitted to Idea Intake', actor: 'Marcus Chen' },
+            { date: 'Dec 08, 2026', label: 'Placed On Hold by Selection Board (Q2 budget deferral)', actor: 'Selection Board' }
+          ]
+        },
+        {
+          id: 'PRJ-204', type: 'project', stage: 'other', altStatus: 'on_hold', relatedIdeaId: 'IDEA-060',
+          title: 'Downtown Cafeteria Nutrition Kiosk',
+          description: 'Interactive allergen and nutrition display paused while vendor contract renews.',
+          owner: 'Sofia Alvarez', ownerInitials: 'SA', contributors: ['ER'],
+          department: 'Facilities & Ops', campus: 'Downtown Hub',
+          createdDate: 'Oct 25, 2026', daysAgo: 58, deadline: '—', priority: 'Low',
+          progress: 30, version: 'v1.0',
+          statusKey: 'on_hold', statusLabel: 'On Hold',
+          lastActivity: 'Dec 04, 2026',
+          history: [
+            { date: 'Dec 04, 2026', label: 'Placed On Hold pending catering vendor renewal', actor: 'Sofia Alvarez' }
+          ]
+        },
+        {
+          id: 'IDEA-101', type: 'idea', stage: 'other', altStatus: 'rejected',
+          title: 'Standalone Mobile App for Dining Menus',
+          description: 'Dedicated native app for daily dining hall menus; duplicate of existing portal.',
+          owner: 'Tomasz Kowalski', ownerInitials: 'TK', department: 'Student Life', campus: 'Westside Tech',
+          createdDate: 'Nov 24, 2026', daysAgo: 28, deadline: '—', priority: 'Low',
+          statusKey: 'rejected', statusLabel: 'Rejected',
+          lastActivity: 'Dec 05, 2026',
+          history: [
+            { date: 'Dec 05, 2026', label: 'Rejected in Selection: duplicates existing Student Portal module', actor: 'Selection Board' }
+          ]
+        },
+        {
+          id: 'IDEA-103', type: 'idea', stage: 'other', altStatus: 'rejected',
+          title: 'Unmoderated Public Forum for Alumni',
+          description: 'Open-access comment board without moderation workflow.',
+          owner: 'Rachel Green', ownerInitials: 'RG', department: 'Communications', campus: 'Online / Global',
+          createdDate: 'Nov 26, 2026', daysAgo: 26, deadline: '—', priority: 'Low',
+          statusKey: 'rejected', statusLabel: 'Rejected',
+          lastActivity: 'Dec 06, 2026',
+          history: [
+            { date: 'Dec 06, 2026', label: 'Rejected in Selection: fails governance & moderation policy', actor: 'Selection Board' }
+          ]
+        },
+        {
+          id: 'PRJ-189', type: 'project', stage: 'other', altStatus: 'canceled', relatedIdeaId: 'IDEA-049',
+          title: 'Legacy Portal Sunset Migration FAQ',
+          description: 'Canceled after legacy system decommissioning was moved into main IT notice.',
+          owner: 'Nadia Al-Mansoor', ownerInitials: 'NA', contributors: ['MC'],
+          department: 'Digital Learning', campus: 'Online / Global',
+          createdDate: 'Oct 05, 2026', daysAgo: 78, deadline: '—', priority: 'Medium',
+          progress: 20, version: 'v1.0',
+          statusKey: 'canceled', statusLabel: 'Canceled',
+          lastActivity: 'Nov 29, 2026',
+          history: [
+            { date: 'Nov 29, 2026', label: 'Canceled: consolidated into central IT bulletin', actor: 'Nadia Al-Mansoor' }
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 3. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        viewMode: 'all',          // 'all' | 'idea' | 'project'
+        search: '',
+        department: 'all',
+        campus: 'all',
+        dateRange: 'all',
+        statusFilter: 'all',
+        attentionOnly: false,
+        zoom: 100,                // 55 - 140
+        density: 'normal',        // 'overview' | 'normal' | 'detailed'
+        collapsedStages: new Set(),
+        focusedStage: null,
+        selectedItemId: null,
+        mobileStageId: 'production',
+        altTab: 'all'
+      };
+
+      // =========================================================================
+      // 4. DOM REFERENCES
+      // =========================================================================
+      const boardEl = document.getElementById('workflow-board');
+      const viewportEl = document.getElementById('board-viewport');
+      const minimapEl = document.getElementById('stage-minimap');
+      const mobileSelectEl = document.getElementById('mobile-stage-select');
+
+      const zoomReadoutEl = document.getElementById('zoom-readout');
+      const focusIndicatorEl = document.getElementById('focus-indicator');
+      const focusStageNameEl = document.getElementById('focus-stage-name');
+
+      const drawerEl = document.getElementById('detail-drawer');
+      const drawerBackdropEl = document.getElementById('detail-drawer-backdrop');
+      const drawerBodyEl = document.getElementById('drawer-body');
+
+      const otherModalEl = document.getElementById('other-statuses-modal');
+      const otherListEl = document.getElementById('other-statuses-list');
+
+      // =========================================================================
+      // 5. FILTERING HELPERS
+      // =========================================================================
+      function getFilteredSequentialItems() {
+        return WORK_ITEMS.filter(item => {
+          if (item.stage === 'other') return false;
+          if (state.viewMode !== 'all' && item.type !== state.viewMode) return false;
+          if (state.department !== 'all' && item.department !== state.department) return false;
+          if (state.campus !== 'all' && item.campus !== state.campus) return false;
+          if (state.dateRange === '7d' && item.daysAgo > 7) return false;
+          if (state.dateRange === '30d' && item.daysAgo > 30) return false;
+          if (state.dateRange === 'quarter' && item.daysAgo > 90) return false;
+          if (state.statusFilter !== 'all' && item.statusKey !== state.statusFilter) return false;
+          if (state.attentionOnly && item.statusKey !== 'overdue' && item.statusKey !== 'blocked') return false;
+          if (state.search.trim() !== '') {
+            const q = state.search.trim().toLowerCase();
+            const hay = `${item.id} ${item.title} ${item.owner} ${item.department} ${item.campus}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getStatusBadgeClasses(statusKey) {
+        switch (statusKey) {
+          case 'overdue':
+          case 'blocked':
+          case 'rejected':
+            return 'bg-error-container text-on-error-container';
+          case 'awaiting_review':
+          case 'needs_revision':
+          case 'on_hold':
+            return 'bg-warning-container text-on-warning-container';
+          case 'on_track':
+            return 'bg-info-container text-on-info-container';
+          default:
+            return 'bg-surface-container text-on-surface-variant';
+        }
+      }
+
+      function getPriorityDotClass(priority) {
+        if (priority === 'High') return 'bg-error';
+        if (priority === 'Medium') return 'bg-warning';
+        return 'bg-outline';
+      }
+
+      // =========================================================================
+      // 6. RENDERING: SUMMARY STRIP & HEADER COUNTS
+      // =========================================================================
+      function renderSummary(items) {
+        const activeNonCompleted = items.filter(i => i.stage !== 'completed');
+        const ideas = items.filter(i => i.type === 'idea');
+        const projects = items.filter(i => i.type === 'project' && i.stage !== 'completed');
+        const review = items.filter(i => i.statusKey === 'awaiting_review' || i.stage === 'quality_review');
+        const overdue = items.filter(i => i.statusKey === 'overdue');
+        const blockedOrOverdue = items.filter(i => i.statusKey === 'overdue' || i.statusKey === 'blocked');
+        const completed = items.filter(i => i.stage === 'completed');
+
+        document.getElementById('hdr-active-count').textContent = `${activeNonCompleted.length} active`;
+        document.getElementById('hdr-attention-count').textContent = `${blockedOrOverdue.length} blocked / overdue`;
+
+        document.getElementById('sum-ideas').textContent = ideas.length;
+        document.getElementById('sum-projects').textContent = projects.length;
+        document.getElementById('sum-review').textContent = review.length;
+        document.getElementById('sum-overdue').textContent = overdue.length;
+        document.getElementById('sum-completed').textContent = completed.length;
+
+        const hasFilters = state.viewMode !== 'all' || state.search !== '' || state.department !== 'all' ||
+          state.campus !== 'all' || state.dateRange !== 'all' || state.statusFilter !== 'all' || state.attentionOnly;
+        const clearBtn = document.getElementById('btn-clear-filters');
+        if (hasFilters) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+        }
+      }
+
+      // =========================================================================
+      // 7. RENDERING: CARD MARKUP (IDEA vs CONTENT PROJECT)
+      // =========================================================================
+      function renderCardHTML(item) {
+        const isSelected = state.selectedItemId === item.id;
+        const isIdea = item.type === 'idea';
+        const statusCls = item.stage === 'completed'
+          ? 'bg-success-container text-on-success-container'
+          : getStatusBadgeClasses(item.statusKey);
+
+        const selectedRing = isSelected ? 'ring-2 ring-primary border-primary' : 'border-outline-variant';
+        const phaseAccent = isIdea
+          ? 'hover:border-secondary'
+          : 'hover:border-primary';
+
+        // Avatar stack for projects, single initials for ideas
+        const avatarHTML = isIdea
+          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" title="${item.owner}">${item.ownerInitials}</span>`
+          : `<div class="flex items-center gap-gutter-xs shrink-0" title="Owner: ${item.owner}">
+               <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm">${item.ownerInitials}</span>
+               ${(item.contributors || []).slice(0, 2).map(c =>
+                 `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">${c}</span>`
+               ).join('')}
+             </div>`;
+
+        return `
+          <article
+            role="button"
+            tabindex="0"
+            data-item-id="${item.id}"
+            data-component-id="${isIdea ? 'card-interactive-idea' : 'card-interactive-project'}"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="wf-card bg-surface-container-lowest border ${selectedRing} ${phaseAccent} rounded p-gutter-md flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <!-- Top Metadata Row -->
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="w-2 h-2 rounded-full shrink-0 ${getPriorityDotClass(item.priority)}" title="${item.priority} priority" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm ${isIdea ? 'text-on-surface-variant' : 'text-primary'}">${item.id}</span>
+                <span class="density-detailed-only font-label text-label-sm text-on-surface-variant px-gutter-xs rounded-xs bg-surface-container">${isIdea ? 'Idea' : 'Project'}</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-2xs rounded-xs ${statusCls} shrink-0">${item.statusLabel}</span>
+            </div>
+
+            <!-- Title & Origin/Description -->
+            <div>
+              <h3 data-design-text-token="title-sm" class="wf-card-title font-title text-title-sm text-on-surface">${item.title}</h3>
+              ${!isIdea && item.relatedIdeaId
+                ? `<p data-design-text-token="body-sm" class="density-normal-only font-body text-body-sm text-on-surface-variant mt-gutter-2xs">From ${item.relatedIdeaId} · ${item.department}</p>`
+                : `<p data-design-text-token="body-sm" class="density-normal-only font-body text-body-sm text-on-surface-variant mt-gutter-2xs line-clamp-2">${item.description}</p>`
+              }
+              <p data-design-text-token="body-sm" class="density-detailed-only font-body text-body-sm text-on-surface-variant mt-gutter-xs">${item.description}</p>
+            </div>
+
+            <!-- Project Progress Bar (Normal & Detailed) -->
+            ${!isIdea && typeof item.progress === 'number' ? `
+              <div class="density-normal-only flex flex-col gap-gutter-2xs">
+                <div class="flex items-center justify-between text-label-md text-on-surface-variant">
+                  <span class="font-label">${item.taskSummary || ''}</span>
+                  <span class="font-mono tabular-nums">${item.progress}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full ${item.stage === 'completed' ? 'bg-success' : 'bg-primary'}" style="width: ${item.progress}%"></div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Bottleneck Cue (Detailed or Warning) -->
+            ${item.bottleneckCue ? `
+              <div class="density-normal-only flex items-center gap-gutter-xs text-label-md ${item.statusKey === 'overdue' || item.statusKey === 'blocked' ? 'text-error' : 'text-warning'}">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                <span>${item.bottleneckCue}</span>
+              </div>
+            ` : ''}
+
+            <!-- Detailed Metadata: Campus & Version -->
+            <div class="density-detailed-only flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs text-body-sm text-on-surface-variant pt-gutter-2xs">
+              <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>${item.campus}</span>
+              ${item.version ? `<span class="font-mono text-mono-sm">${item.version}</span>` : ''}
+            </div>
+
+            <!-- Footer Row: Owner/Avatars + Date -->
+            <div class="density-normal-only flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-surface-container">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                ${avatarHTML}
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant truncate">${item.owner}</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant shrink-0 tabular-nums">${isIdea ? item.createdDate.replace(', 2026', '') : 'Due ' + item.deadline.replace(', 2026', '').replace(', 2027', '')}</span>
+            </div>
+          </article>
+        `;
+      }
+
+      // =========================================================================
+      // 8. RENDERING: MAIN WORKFLOW BOARD, TRANSITION GATE, MINIMAP & MOBILE
+      // =========================================================================
+      function renderBoard() {
+        const items = getFilteredSequentialItems();
+        renderSummary(items);
+
+        const isMobile = window.innerWidth < 768;
+
+        // Render Minimap & Mobile Select
+        minimapEl.innerHTML = STAGES.map((st, idx) => {
+          const stageItems = items.filter(i => i.stage === st.id);
+          const hasAlert = stageItems.some(i => i.statusKey === 'overdue' || i.statusKey === 'blocked');
+          const isOverloaded = stageItems.length >= 10;
+          const isFocused = state.focusedStage === st.id;
+          return `
+            <button
+              type="button"
+              data-jump-stage="${st.id}"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-2xs rounded-xs border text-label-md transition-colors shrink-0 ${isFocused ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-lowest text-on-surface border-outline-variant hover:bg-surface-container'}"
+            >
+              <span>${st.name}</span>
+              <span class="font-mono tabular-nums opacity-80">${stageItems.length}</span>
+              ${hasAlert ? `<span class="w-1.5 h-1.5 rounded-full bg-error" title="Contains overdue/blocked items"></span>` : (isOverloaded ? `<span class="w-1.5 h-1.5 rounded-full bg-warning" title="High volume stage"></span>` : '')}
+            </button>
+            ${idx === 1 ? `<span class="material-symbols-outlined text-[14px] text-primary shrink-0" title="Idea to Content Project transition" aria-hidden="true">east</span>` : ''}
+          `;
+        }).join('');
+
+        mobileSelectEl.innerHTML = STAGES.map(st => {
+          const count = items.filter(i => i.stage === st.id).length;
+          return `<option value="${st.id}" ${state.mobileStageId === st.id ? 'selected' : ''}>${st.name} (${count})</option>`;
+        }).join('');
+
+        // Focus state on board
+        if (state.focusedStage) {
+          boardEl.classList.add('has-focused-stage');
+          const stObj = STAGES.find(s => s.id === state.focusedStage);
+          focusStageNameEl.textContent = `Focused: ${stObj ? stObj.name : ''}`;
+          focusIndicatorEl.classList.remove('hidden');
+          focusIndicatorEl.classList.add('inline-flex');
+        } else {
+          boardEl.classList.remove('has-focused-stage');
+          focusIndicatorEl.classList.add('hidden');
+          focusIndicatorEl.classList.remove('inline-flex');
+        }
+
+        // Render Columns
+        const maxStageCount = Math.max(1, ...STAGES.map(s => items.filter(i => i.stage === s.id).length));
+
+        boardEl.innerHTML = STAGES.map((st, idx) => {
+          if (isMobile && st.id !== state.mobileStageId) return '';
+
+          const stageItems = items.filter(i => i.stage === st.id);
+          const isCollapsed = !isMobile && state.collapsedStages.has(st.id);
+          const isFocused = state.focusedStage === st.id;
+          const isOverloaded = stageItems.length >= 10;
+          const overdueCount = stageItems.filter(i => i.statusKey === 'overdue' || i.statusKey === 'blocked').length;
+          const workloadPct = Math.round((stageItems.length / maxStageCount) * 100);
+
+          // Special Idea -> Content Project Transition Gate between Selection (idx 1) and Production (idx 2)
+          const transitionHTML = (!isMobile && idx === 2) ? `
+            <div class="flex flex-col items-center justify-center shrink-0 w-16 px-gutter-xs select-none" aria-label="Idea approval transition to Content Project">
+              <div class="flex-1 w-px bg-outline-variant"></div>
+              <div class="my-gutter-sm px-gutter-xs py-gutter-sm rounded-md bg-primary-container text-on-primary-container border border-primary flex flex-col items-center gap-gutter-xs text-center shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight">Approved Idea</span>
+                <span class="w-4 h-px bg-on-primary-container/40"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm leading-tight">Creates Project</span>
+              </div>
+              <div class="flex-1 w-px bg-outline-variant"></div>
+            </div>
+          ` : (!isMobile && idx > 0 ? `
+            <div class="flex items-center justify-center shrink-0 w-4 select-none text-outline" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+            </div>
+          ` : '');
+
+          if (isCollapsed) {
+            return `
+              ${transitionHTML}
+              <section
+                data-stage-id="${st.id}"
+                class="stage-col is-collapsed bg-surface-container-low border border-outline-variant rounded-md flex flex-col items-center py-gutter-md gap-gutter-md shrink-0"
+              >
+                <button
+                  type="button"
+                  data-toggle-collapse="${st.id}"
+                  aria-label="Expand ${st.name} stage (${stageItems.length} hidden)"
+                  class="w-8 h-8 inline-flex items-center justify-center rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container"
+                >
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs py-gutter-2xs rounded-full bg-surface-container-high text-on-surface tabular-nums">${stageItems.length}</span>
+                <span class="vertical-stage-label font-headline text-title-sm text-on-surface-variant whitespace-nowrap">${st.name}</span>
+              </section>
+            `;
+          }
+
+          return `
+            ${transitionHTML}
+            <section
+              data-stage-id="${st.id}"
+              class="stage-col ${isFocused ? 'is-focused' : ''} ${isMobile ? 'w-full' : ''} bg-surface-container-low border border-outline-variant rounded-md flex flex-col overflow-hidden shrink-0"
+            >
+              <!-- Stage Header -->
+              <header class="px-gutter-md py-gutter-md border-b border-outline-variant bg-surface-container-lowest/70 shrink-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${st.phase === 'idea' ? 'bg-secondary' : (st.id === 'completed' ? 'bg-success' : 'bg-primary')}" aria-hidden="true"></span>
+                    <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface truncate">${st.name}</h2>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-2xs rounded-full ${isOverloaded ? 'bg-warning-container text-on-warning-container' : 'bg-surface-container text-on-surface'} tabular-nums">${stageItems.length}</span>
+                  </div>
+
+                  <div class="hidden md:flex items-center gap-gutter-2xs shrink-0">
+                    <button
+                      type="button"
+                      data-toggle-focus="${st.id}"
+                      aria-label="Focus ${st.name}"
+                      title="${isFocused ? 'Exit focus' : 'Focus this stage'}"
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-xs ${isFocused ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'}"
+                    >
+                      <span class="material-symbols-outlined text-[16px]">center_focus_strong</span>
+                    </button>
+                    <button
+                      type="button"
+                      data-toggle-collapse="${st.id}"
+                      aria-label="Collapse ${st.name}"
+                      title="Collapse stage"
+                      class="w-7 h-7 inline-flex items-center justify-center rounded-xs text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                    >
+                      <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Workload & Bottleneck Bar -->
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex-1 h-1 rounded-full bg-surface-container-high overflow-hidden" title="Relative stage workload">
+                    <div class="h-full rounded-full ${isOverloaded ? 'bg-warning' : (st.phase === 'idea' ? 'bg-secondary' : 'bg-primary')}" style="width: ${workloadPct}%"></div>
+                  </div>
+                  ${isOverloaded
+                    ? `<span data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">High volume</span>`
+                    : (overdueCount > 0
+                      ? `<span data-design-text-token="label-sm" class="font-label text-label-sm text-error shrink-0">${overdueCount} attention</span>`
+                      : `<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">${st.phase === 'idea' ? 'Idea' : 'Project'}</span>`)
+                  }
+                </div>
+              </header>
+
+              <!-- Independently Scrollable Card List -->
+              <div class="stage-scroll flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-sm">
+                ${stageItems.length > 0
+                  ? stageItems.map(renderCardHTML).join('')
+                  : `<div class="py-gutter-xl px-gutter-md text-center text-body-sm text-on-surface-variant border border-dashed border-outline-variant rounded">
+                       No matching items in ${st.name}
+                     </div>`
+                }
+              </div>
+            </section>
+          `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 9. ZOOM & DENSITY SYSTEM
+      // =========================================================================
+      function setZoom(newZoom) {
+        const clamped = Math.max(55, Math.min(140, Math.round(newZoom)));
+        state.zoom = clamped;
+        zoomReadoutEl.textContent = `${clamped}%`;
+
+        let density = 'normal';
+        if (clamped <= 75) density = 'overview';
+        else if (clamped >= 115) density = 'detailed';
+        state.density = density;
+        boardEl.setAttribute('data-density', density);
+
+        // Update density preset pills
+        document.querySelectorAll('.density-pill').forEach(btn => {
+          const isMatch = btn.getAttribute('data-density-preset') === density;
+          btn.classList.toggle('bg-primary', isMatch);
+          btn.classList.toggle('text-on-primary', isMatch);
+          btn.classList.toggle('text-on-surface-variant', !isMatch);
+        });
+      }
+
+      function fitBoardToScreen() {
+        // Switch to Overview density so all 7 stages + transition fit cleanly in viewport
+        setZoom(65);
+        viewportEl.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================================
+      // 10. DETAIL DRAWER & OTHER STATUSES PANEL
+      // =========================================================================
+      function openDetailDrawer(itemId) {
+        const item = WORK_ITEMS.find(i => i.id === itemId);
+        if (!item) return;
+        state.selectedItemId = itemId;
+
+        const isIdea = item.type === 'idea';
+        const stObj = STAGES.find(s => s.id === item.stage);
+        const stageName = stObj ? stObj.name : (item.statusLabel || 'Other Status');
+
+        document.getElementById('drawer-item-id').textContent = item.id;
+        document.getElementById('drawer-item-type').textContent = isIdea ? 'Idea' : 'Content Project';
+        document.getElementById('drawer-item-status').textContent = item.statusLabel;
+        document.getElementById('drawer-item-status').className =
+          `font-label text-label-sm px-gutter-sm py-gutter-2xs rounded-xs ${item.stage === 'completed' ? 'bg-success-container text-on-success-container' : getStatusBadgeClasses(item.statusKey)}`;
+        document.getElementById('drawer-item-title').textContent = item.title;
+        document.getElementById('drawer-last-activity').textContent = `Last activity: ${item.lastActivity}`;
+
+        const relatedItem = item.relatedIdeaId ? WORK_ITEMS.find(x => x.id === item.relatedIdeaId) : null;
+        const spawnedProject = isIdea ? WORK_ITEMS.find(x => x.relatedIdeaId === item.id) : null;
+
+        drawerBodyEl.innerHTML = `
+          <div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant mb-gutter-xs">Description</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${item.description}</p>
+          </div>
+
+          <!-- Key Metadata Grid -->
+          <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">Current Stage</span>
+              <span class="font-title text-title-sm text-on-surface">${stageName}</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">Priority</span>
+              <span class="font-title text-title-sm text-on-surface">${item.priority}</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">Department</span>
+              <span class="font-title text-title-sm text-on-surface">${item.department}</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">Campus</span>
+              <span class="font-title text-title-sm text-on-surface">${item.campus}</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">Created</span>
+              <span class="font-mono text-mono-sm text-on-surface">${item.createdDate}</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">${isIdea ? 'Target Review' : 'Deadline'}</span>
+              <span class="font-mono text-mono-sm ${item.statusKey === 'overdue' ? 'text-error' : 'text-on-surface'}">${item.deadline}</span>
+            </div>
+          </div>
+
+          <!-- Owner & Contributors -->
+          <div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant mb-gutter-sm">${isIdea ? 'Submitter' : 'Project Owner & Contributors'}</h3>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center">${item.ownerInitials}</span>
+                <span class="font-label text-label-md text-on-surface">${item.owner}</span>
+              </div>
+              ${(item.contributors || []).map(c => `
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-variant font-label text-label-md">Contributor: ${c}</span>
+              `).join('')}
+            </div>
+            ${item.stage === 'quality_review' ? `
+              <p class="mt-gutter-sm text-body-sm text-on-surface-variant bg-surface-container-low px-gutter-sm py-gutter-xs rounded-xs border border-outline-variant">
+                Governance rule: Submitters and contributors cannot approve their own ${item.version || 'deliverable'} submission.
+              </p>
+            ` : ''}
+          </div>
+
+          <!-- Idea <-> Project Relationship -->
+          ${relatedItem || item.relatedIdeaId || spawnedProject ? `
+            <div>
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant mb-gutter-xs">Lifecycle Lineage</h3>
+              <div class="p-gutter-md rounded bg-secondary-container/40 border border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block">${isIdea ? 'Spawned Content Project' : 'Originated from Approved Idea'}</span>
+                  <span class="font-mono text-mono-sm text-primary">${isIdea ? spawnedProject.id : item.relatedIdeaId}</span>
+                  ${relatedItem ? `<span class="font-body text-body-sm text-on-surface ml-1">${relatedItem.title}</span>` : ''}
+                </div>
+                ${relatedItem || spawnedProject ? `
+                  <button type="button" data-open-id="${isIdea ? spawnedProject.id : relatedItem.id}" class="px-gutter-sm py-gutter-xs rounded-xs bg-surface-container-lowest border border-outline-variant text-label-md text-primary hover:bg-surface-container shrink-0">View</button>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Lifecycle Timeline -->
+          <div>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant mb-gutter-sm">Lifecycle Timeline</h3>
+            <ol class="flex flex-col gap-gutter-md border-l-2 border-outline-variant ml-gutter-xs pl-gutter-md">
+              ${(item.history || []).map(ev => `
+                <li class="relative">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary absolute -left-[22px] top-1 ring-2 ring-surface-container-lowest" aria-hidden="true"></span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant block">${ev.date} · ${ev.actor}</span>
+                  <span class="font-body text-body-md text-on-surface">${ev.label}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+        `;
+
+        drawerBackdropEl.hidden = false;
+        drawerEl.hidden = false;
+        renderBoard();
+      }
+
+      function closeDetailDrawer() {
+        state.selectedItemId = null;
+        drawerBackdropEl.hidden = true;
+        drawerEl.hidden = true;
+        renderBoard();
+      }
+
+      function renderOtherStatuses() {
+        const others = WORK_ITEMS.filter(i => i.stage === 'other' && (state.altTab === 'all' || i.altStatus === state.altTab));
+        otherListEl.innerHTML = others.map(item => `
+          <button type="button" data-open-other-id="${item.id}" class="w-full text-left p-gutter-md rounded bg-surface-container-low border border-outline-variant hover:border-primary flex items-start justify-between gap-gutter-md transition-colors">
+            <div class="min-w-0">
+              <div class="flex items-center gap-gutter-sm mb-gutter-2xs">
+                <span class="font-mono text-mono-sm text-primary">${item.id}</span>
+                <span class="font-label text-label-sm text-on-surface-variant">${item.type === 'idea' ? 'Idea' : 'Content Project'} · ${item.department}</span>
+              </div>
+              <div class="font-title text-title-sm text-on-surface">${item.title}</div>
+              <div class="font-body text-body-sm text-on-surface-variant mt-gutter-2xs">${item.description}</div>
+            </div>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-2xs rounded-xs shrink-0 ${getStatusBadgeClasses(item.statusKey)}">${item.statusLabel}</span>
+          </button>
+        `).join('');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('action-toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(window.__ugteToastTimer);
+        window.__ugteToastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+      }
+
+      // =========================================================================
+      // 11. EVENT LISTENERS (Filters, Zoom, Pan, Stage Controls, Drawer)
+      // =========================================================================
+      document.querySelectorAll('.view-switch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.getAttribute('data-view-mode');
+          document.querySelectorAll('.view-switch-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-surface-container-lowest', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          renderBoard();
+        });
+      });
+
+      document.getElementById('filter-search').addEventListener('input', e => { state.search = e.target.value; renderBoard(); });
+      document.getElementById('filter-department').addEventListener('change', e => { state.department = e.target.value; renderBoard(); });
+      document.getElementById('filter-campus').addEventListener('change', e => { state.campus = e.target.value; renderBoard(); });
+      document.getElementById('filter-date').addEventListener('change', e => { state.dateRange = e.target.value; renderBoard(); });
+      document.getElementById('filter-status').addEventListener('change', e => { state.statusFilter = e.target.value; renderBoard(); });
+
+      document.getElementById('btn-filter-attention').addEventListener('click', () => {
+        state.attentionOnly = !state.attentionOnly;
+        renderBoard();
+      });
+
+      document.getElementById('btn-clear-filters').addEventListener('click', () => {
+        state.viewMode = 'all';
+        state.search = '';
+        state.department = 'all';
+        state.campus = 'all';
+        state.dateRange = 'all';
+        state.statusFilter = 'all';
+        state.attentionOnly = false;
+        document.getElementById('filter-search').value = '';
+        document.getElementById('filter-department').value = 'all';
+        document.getElementById('filter-campus').value = 'all';
+        document.getElementById('filter-date').value = 'all';
+        document.getElementById('filter-status').value = 'all';
+        document.querySelector('.view-switch-btn[data-view-mode="all"]').click();
+      });
+
+      // Zoom buttons & density presets
+      document.getElementById('btn-zoom-out').addEventListener('click', () => setZoom(state.zoom - 15));
+      document.getElementById('btn-zoom-in').addEventListener('click', () => setZoom(state.zoom + 15));
+      document.getElementById('btn-reset-zoom').addEventListener('click', () => { setZoom(100); state.focusedStage = null; renderBoard(); });
+      document.getElementById('btn-fit-screen').addEventListener('click', fitBoardToScreen);
+
+      document.querySelectorAll('.density-pill').forEach(btn => {
+        btn.addEventListener('click', () => setZoom(Number(btn.getAttribute('data-zoom-target'))));
+      });
+
+      // Ctrl/Cmd + Wheel zoom on board viewport
+      viewportEl.addEventListener('wheel', e => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          setZoom(state.zoom + (e.deltaY < 0 ? 10 : -10));
+        }
+      }, { passive: false });
+
+      // Drag-to-pan on board background (does not interfere with card clicks or column vertical scroll)
+      let isPanning = false;
+      let panStartX = 0;
+      let panScrollLeft = 0;
+      viewportEl.addEventListener('mousedown', e => {
+        if (e.target.closest('.wf-card, button, select, input, a')) return;
+        isPanning = true;
+        panStartX = e.pageX - viewportEl.offsetLeft;
+        panScrollLeft = viewportEl.scrollLeft;
+        viewportEl.classList.add('pan-active');
+      });
+      window.addEventListener('mousemove', e => {
+        if (!isPanning) return;
+        const x = e.pageX - viewportEl.offsetLeft;
+        viewportEl.scrollLeft = panScrollLeft - (x - panStartX);
+      });
+      window.addEventListener('mouseup', () => {
+        isPanning = false;
+        viewportEl.classList.remove('pan-active');
+      });
+
+      // Delegated clicks on board (cards, collapse, focus)
+      boardEl.addEventListener('click', e => {
+        const collapseBtn = e.target.closest('[data-toggle-collapse]');
+        if (collapseBtn) {
+          const stId = collapseBtn.getAttribute('data-toggle-collapse');
+          if (state.collapsedStages.has(stId)) state.collapsedStages.delete(stId);
+          else state.collapsedStages.add(stId);
+          renderBoard();
+          return;
+        }
+        const focusBtn = e.target.closest('[data-toggle-focus]');
+        if (focusBtn) {
+          const stId = focusBtn.getAttribute('data-toggle-focus');
+          state.focusedStage = state.focusedStage === stId ? null : stId;
+          renderBoard();
+          return;
+        }
+        const card = e.target.closest('[data-item-id]');
+        if (card) {
+          openDetailDrawer(card.getAttribute('data-item-id'));
+        }
+      });
+
+      boardEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('[data-item-id]');
+          if (card) {
+            e.preventDefault();
+            openDetailDrawer(card.getAttribute('data-item-id'));
+          }
+        }
+      });
+
+      // Minimap stage jump
+      minimapEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-jump-stage]');
+        if (!btn) return;
+        const stId = btn.getAttribute('data-jump-stage');
+        if (state.collapsedStages.has(stId)) {
+          state.collapsedStages.delete(stId);
+          renderBoard();
+        }
+        const col = boardEl.querySelector(`[data-stage-id="${stId}"]`);
+        if (col) col.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+
+      document.getElementById('btn-clear-focus').addEventListener('click', () => {
+        state.focusedStage = null;
+        renderBoard();
+      });
+
+      mobileSelectEl.addEventListener('change', e => {
+        state.mobileStageId = e.target.value;
+        renderBoard();
+      });
+
+      // Drawer & Modal controls
+      document.getElementById('btn-close-drawer').addEventListener('click', closeDetailDrawer);
+      drawerBackdropEl.addEventListener('click', closeDetailDrawer);
+      drawerBodyEl.addEventListener('click', e => {
+        const linkBtn = e.target.closest('[data-open-id]');
+        if (linkBtn) openDetailDrawer(linkBtn.getAttribute('data-open-id'));
+      });
+      document.getElementById('btn-open-record').addEventListener('click', () => {
+        showToast(`Navigating to full UGTE record ${state.selectedItemId || ''}`);
+      });
+
+      document.getElementById('btn-other-statuses').addEventListener('click', () => {
+        renderOtherStatuses();
+        otherModalEl.hidden = false;
+      });
+      document.getElementById('btn-close-other').addEventListener('click', () => { otherModalEl.hidden = true; });
+      document.querySelectorAll('.alt-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.altTab = btn.getAttribute('data-alt-tab');
+          document.querySelectorAll('.alt-tab-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          renderOtherStatuses();
+        });
+      });
+      otherListEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-open-other-id]');
+        if (btn) {
+          otherModalEl.hidden = true;
+          openDetailDrawer(btn.getAttribute('data-open-other-id'));
+        }
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (!otherModalEl.hidden) otherModalEl.hidden = true;
+          else if (!drawerEl.hidden) closeDetailDrawer();
+        }
+      });
+
+      window.addEventListener('resize', () => renderBoard());
+
+      // Theme Toggle (Dark Mode default <-> Light Mode [data-theme="light"])
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      const themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', () => {
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            document.documentElement.removeAttribute('data-theme');
+            themeIcon.textContent = 'light_mode';
+            themeBtn.setAttribute('aria-label', 'Switch to light mode');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.textContent = 'dark_mode';
+            themeBtn.setAttribute('aria-label', 'Switch to dark mode');
+          }
+        });
+      }
+
+      // Initial render
+      setZoom(100);
+      renderBoard();
+    })();
+  </script>
+
+
+</body></html>
