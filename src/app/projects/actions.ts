@@ -52,7 +52,7 @@ export async function submitVersion(formData: FormData) {
 
   const [{ data: deliverable, error }, { data: assignment }] = await Promise.all([
     supabase.from("deliverables").select("id,current_version,owner_id").eq("id", id).single(),
-    supabase.from("deliverable_contributors").select("deliverable_id").eq("deliverable_id", id).eq("user_id", user.id).limit(1).maybeSingle(),
+    supabase.from("deliverable_contributors").select("deliverable_id,response_status").eq("deliverable_id", id).eq("user_id", user.id).eq("response_status", "accepted").limit(1).maybeSingle(),
   ]);
   if (error || !deliverable || (deliverable.owner_id !== user.id && !assignment)) {
     throw new Error("You are not assigned to this deliverable.");
@@ -67,4 +67,24 @@ export async function submitVersion(formData: FormData) {
   revalidatePath("/projects");
   revalidatePath("/");
   revalidatePath("/reviews");
+}
+
+export async function respondToAssignment(formData: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const id = String(formData.get("id") || "");
+  const decision = String(formData.get("decision") || "");
+  const note = String(formData.get("response_note") || "").trim();
+  if (!id || !["accepted", "rejected"].includes(decision)) throw new Error("Choose whether to accept or reject this assignment.");
+  if (note.length > 1000) throw new Error("Response note must be 1,000 characters or fewer.");
+  const { error } = await supabase.rpc("respond_to_deliverable_assignment", {
+    target_deliverable_id: id,
+    target_decision: decision,
+    target_response_note: note || null,
+  });
+  if (error) throw new Error(error.message);
+  revalidatePath("/projects");
+  revalidatePath("/notifications");
+  revalidatePath("/");
 }

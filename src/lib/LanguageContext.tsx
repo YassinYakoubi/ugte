@@ -1,5 +1,7 @@
 "use client";
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { localize } from "@/lib/uiTranslations";
 
 type Lang = "en" | "ar";
 
@@ -16,7 +18,7 @@ const translations: Record<Lang, Record<string, string>> = {
     evaluations: "Evaluations",
     notifications: "Notifications",
     signOut: "Sign out",
-    centralAdmin: "Central administration · Multi-campus",
+    centralAdmin: "Central coordination · Multi-campus",
     goodEvening: "Good evening",
     hereIsWhat: "Here is what is happening across your organization.",
     totalIdeas: "Total ideas",
@@ -73,7 +75,7 @@ const translations: Record<Lang, Record<string, string>> = {
     evaluations: "التقييمات",
     notifications: "الإشعارات",
     signOut: "تسجيل الخروج",
-    centralAdmin: "الإدارة المركزية · متعدد الفروع",
+    centralAdmin: "التنسيق المركزي · متعدد الفروع",
     goodEvening: "مساء الخير",
     hereIsWhat: "إليك ما يحدث عبر مؤسستك.",
     totalIdeas: "إجمالي الأفكار",
@@ -132,21 +134,17 @@ const LanguageContext = createContext<LanguageContextType>({
   t: (key) => key
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("ar");
-
-  useEffect(() => {
-    const saved = localStorage.getItem("ugte_lang") as Lang;
-    if (saved === "en" || saved === "ar") {
-      setLangState(saved);
-    }
-  }, []);
+export function LanguageProvider({ children, initialLang = "ar" }: { children: React.ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
+  const router = useRouter();
 
   const setLang = (newLang: Lang) => {
     setLangState(newLang);
     localStorage.setItem("ugte_lang", newLang);
+    document.cookie = `ugte_lang=${newLang}; path=/; max-age=31536000; samesite=lax`;
     document.documentElement.lang = newLang;
     document.documentElement.dir = newLang === "ar" ? "rtl" : "ltr";
+    router.refresh();
   };
 
   useEffect(() => {
@@ -154,9 +152,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
 
-  const t = (key: string) => {
-    return translations[lang][key] || translations["en"][key] || key;
-  };
+  const t = (key: string) => localize(lang, translations[lang][key] || translations["en"][key] || key);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

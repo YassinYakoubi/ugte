@@ -1,37 +1,64 @@
 "use client";
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 export default function SplashIntro() {
   const [visible, setVisible] = useState(true);
-  const [fading, setFading] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const dismissedRef = useRef(false);
+  const failsafeRef = useRef<number | null>(null);
+
+  const dismiss = useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    if (failsafeRef.current !== null) window.clearTimeout(failsafeRef.current);
+    videoRef.current?.pause();
+    setVisible(false);
+  }, []);
 
   useEffect(() => {
-    // Fade in for 2 seconds, then start fading out
-    const timer1 = setTimeout(() => {
-      setFading(true);
-    }, 2000);
-
-    const timer2 = setTimeout(() => {
-      setVisible(false);
-    }, 2800);
+    const video = videoRef.current;
+    // Safari's legacy inline-playback attribute is still needed on some iOS versions.
+    video?.setAttribute("webkit-playsinline", "");
+    failsafeRef.current = window.setTimeout(dismiss, 12000);
+    if (video) {
+      video.play().catch(() => {
+        dismiss();
+      });
+    }
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
+      if (failsafeRef.current !== null) window.clearTimeout(failsafeRef.current);
     };
-  }, []);
+  }, [dismiss]);
+
+  function handleTimeUpdate() {
+    const video = videoRef.current;
+    if (video && Number.isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration - 0.2) {
+      dismiss();
+    }
+  }
 
   if (!visible) return null;
 
   return (
-    <div className={`fixed inset-0 z-50 flex items-center justify-center bg-[var(--background,#0a0c10)] transition-opacity duration-800 ${fading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
-      <div className="flex flex-col items-center gap-4">
-        <Image src="/logo.png" alt="UGTE Logo" width={110} height={110} className="rounded-3xl object-cover shadow-2xl animate-fade-in" priority />
-        <div className="text-2xl font-bold tracking-wider text-white">
-          UGTE<span className="text-amber-400">.</span>
-        </div>
-      </div>
+    <div onClick={dismiss} className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        controls={false}
+        disablePictureInPicture
+        className="w-full h-full object-contain md:w-[50vw] md:h-auto md:max-h-[80vh]"
+        onEnded={dismiss}
+        onError={dismiss}
+        onStalled={dismiss}
+        onTimeUpdate={handleTimeUpdate}
+      >
+        <source src="/intro.mp4" type="video/mp4" />
+        <source src="/intro.webm" type="video/webm" />
+      </video>
     </div>
   );
 }

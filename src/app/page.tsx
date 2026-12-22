@@ -2,6 +2,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import OrganizationWorkflowBoard, { type WorkflowItem } from "@/components/OrganizationWorkflowBoard";
+import { getServerLanguage } from "@/lib/serverLanguage";
 
 function workflowStage(status: string | null | undefined) {
   if (status === "selection") return "selection";
@@ -114,6 +115,7 @@ function buildWorkflowItems(data: {
 }
 
 export default async function Home() {
+  const { t } = await getServerLanguage();
   const supabase = await createClient();
   const {data:{user}} = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -137,6 +139,6 @@ export default async function Home() {
     ideaCampuses: ideaCampusesResult.data || [], profiles: profilesResult.data || [], departments: departmentsResult.data || [], campuses: campusesResult.data || [],
   });
   return <main className="min-h-0 min-w-0 w-full max-w-full p-2 sm:p-3">
-     <div className="min-h-0 min-w-0 w-full max-w-full">{workflowError ? <div className="panel p-5 text-sm text-amber-300">Workflow visualization is temporarily unavailable because some workflow data could not be loaded.</div> : <OrganizationWorkflowBoard items={workflowItems} asOf={new Date().toISOString()}/>}</div>
+     <div className="min-h-0 min-w-0 w-full max-w-full">{workflowError ? <div className="panel p-5 text-sm text-amber-300">{t("Workflow visualization is temporarily unavailable because some workflow data could not be loaded.")}</div> : <OrganizationWorkflowBoard items={workflowItems} asOf={new Date().toISOString()}/>}</div>
     </main>;
 }

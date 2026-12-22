@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 import { useTranslation } from "@/lib/LanguageContext";
 import { LayoutDashboard, Lightbulb, ListTodo, Users, ShieldCheck, FolderKanban, Send, BarChart3, Bell, Menu, X, Languages, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import FooterLogo from "@/components/FooterLogo";
+import type { WorkspaceAccess } from "@/lib/workspaceAccess";
 
-export default function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({ children, workspaceAccess }: { children: React.ReactNode; workspaceAccess: WorkspaceAccess }) {
   const { lang, setLang, t } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
@@ -21,13 +22,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: "/dashboard", labelKey: "overview", icon: LayoutDashboard },
-    { href: "/ideas", labelKey: "ideasBoard", icon: Lightbulb },
-    { href: "/tasks", labelKey: "myTasks", icon: ListTodo },
+    ...(workspaceAccess.ideas ? [{ href: "/ideas", labelKey: "ideasBoard", icon: Lightbulb }] : []),
+    ...(workspaceAccess.tasks ? [{ href: "/tasks", labelKey: "myTasks", icon: ListTodo }] : []),
     { href: "/organization", labelKey: "organization", icon: Users },
-    { href: "/reviews", labelKey: "qualityReview", icon: ShieldCheck },
-    { href: "/projects", labelKey: "contentProjects", icon: FolderKanban },
-    { href: "/publications", labelKey: "publications", icon: Send },
-    { href: "/evaluations", labelKey: "evaluations", icon: BarChart3 },
+    ...(workspaceAccess.reviews ? [{ href: "/reviews", labelKey: "qualityReview", icon: ShieldCheck }] : []),
+    ...(workspaceAccess.projects ? [{ href: "/projects", labelKey: "contentProjects", icon: FolderKanban }] : []),
+    ...(workspaceAccess.publications ? [{ href: "/publications", labelKey: "publications", icon: Send }] : []),
+    ...(workspaceAccess.evaluations ? [{ href: "/evaluations", labelKey: "evaluations", icon: BarChart3 }] : []),
     { href: "/notifications", labelKey: "notifications", icon: Bell },
   ];
 
@@ -86,9 +87,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-3">
             <Image src="/logo.png" alt="UGTE Logo" width={38} height={38} className="shrink-0 rounded-xl object-cover shadow-md" />
-            <div className="min-w-0"><div className="truncate text-xl font-bold tracking-wide">UGTE<span className="text-amber-400">.</span></div><p className="muted truncate text-[11px] font-normal">Organization workspace</p></div>
+            <div className="min-w-0"><div className="truncate text-xl font-bold tracking-wide">UGTE<span className="text-amber-400">.</span></div><p className="muted truncate text-[11px] font-normal">{t("Organization workspace")}</p></div>
           </div>
-          <button type="button" onClick={() => setDesktopSidebarOpen(false)} aria-label="Close sidebar" title="Close sidebar" className="muted shrink-0 rounded-lg border p-2 hover:bg-white/5" style={{ borderColor: "var(--border)" }}><PanelLeftClose size={17}/></button>
+          <button type="button" onClick={() => setDesktopSidebarOpen(false)} aria-label={t("Close sidebar")} title={t("Close sidebar")} className="muted shrink-0 rounded-lg border p-2 hover:bg-white/5" style={{ borderColor: "var(--border)" }}><PanelLeftClose size={17}/></button>
         </div>
         <div className="muted text-[10px] uppercase tracking-[.2em]">{t("workspace")}</div>
         <nav className="grid flex-1 gap-1">
@@ -105,7 +106,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area + Footer Logo */}
       <div className="flex min-h-dvh w-full min-w-0 flex-1 flex-col">
-        {!desktopSidebarOpen && <div className="hidden items-center border-b px-3 py-2 md:flex" style={{ borderColor: "var(--border)" }}><button type="button" onClick={() => setDesktopSidebarOpen(true)} aria-label="Open sidebar" title="Open sidebar" className="muted inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs hover:bg-white/5" style={{ borderColor: "var(--border)" }}><PanelLeftOpen size={16}/> Open workspace menu</button></div>}
+        {!desktopSidebarOpen && <div className="hidden items-center border-b px-3 py-2 md:flex" style={{ borderColor: "var(--border)" }}><button type="button" onClick={() => setDesktopSidebarOpen(true)} aria-label={t("Open sidebar")} title={t("Open sidebar")} className="muted inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs hover:bg-white/5" style={{ borderColor: "var(--border)" }}><PanelLeftOpen size={16}/> {t("Open workspace menu")}</button></div>}
         <main className="w-full min-w-0 flex-1 overflow-x-hidden">
           {children}
         </main>

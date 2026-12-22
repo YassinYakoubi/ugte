@@ -3,6 +3,8 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { getServerLanguage } from "@/lib/serverLanguage";
+import { requireWorkspaceSection } from "@/lib/workspaceAccess";
 
 async function createPublication(formData: FormData) {
   "use server";
@@ -48,6 +50,8 @@ async function publishPublication(formData: FormData) {
 }
 
 export default async function Publications() {
+  await requireWorkspaceSection("publications");
+  const { t } = await getServerLanguage();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -58,21 +62,21 @@ export default async function Publications() {
 
   return (
     <main className="max-w-6xl mx-auto p-6 md:p-10">
-      <Link href="/" className="muted text-sm">← Workspace</Link>
-      <h1 className="text-2xl font-semibold mt-5">Publications</h1>
-      <p className="muted text-sm mt-2 mb-7">Plan distribution after quality approval and moderator authorization.</p>
+      <Link href="/" className="muted text-sm">{t("← Workspace")}</Link>
+      <h1 className="text-2xl font-semibold mt-5">{t("Publications")}</h1>
+      <p className="muted text-sm mt-2 mb-7">{t("Plan distribution after quality approval and moderator authorization.")}</p>
 
       <section className="panel p-5 mb-6">
-        <h2 className="font-semibold mb-4">Schedule a publication</h2>
+        <h2 className="font-semibold mb-4">{t("Schedule a publication")}</h2>
         <form action={createPublication} className="grid md:grid-cols-4 gap-3">
           <select name="project_id" required className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }}>
-            <option value="">Select project</option>
+            <option value="">{t("Select project")}</option>
             {projects.data?.map((p: any) => <option key={p.id} value={p.id}>{p.title}</option>)}
           </select>
-          <input name="channel" required placeholder="Instagram, TikTok…" className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }} />
-          <input name="deliverable_id" placeholder="Approved deliverable UUID (optional)" className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }} />
+          <input name="channel" required placeholder={t("Instagram, TikTok…")} className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }} />
+          <input name="deliverable_id" placeholder={t("Approved deliverable UUID (optional)")} className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }} />
           <input name="scheduled_at" type="datetime-local" className="bg-transparent border rounded-lg p-2 text-sm" style={{ borderColor: "var(--border)" }} />
-          <button className="md:col-span-4 justify-self-start rounded-lg px-4 py-2 text-sm font-semibold text-black" style={{ background: "var(--accent)" }}>Create schedule</button>
+          <button className="md:col-span-4 justify-self-start rounded-lg px-4 py-2 text-sm font-semibold text-black" style={{ background: "var(--accent)" }}>{t("Create schedule")}</button>
         </form>
       </section>
 
@@ -81,23 +85,23 @@ export default async function Publications() {
           {pubs.data.map((p: any) => (
             <div key={p.id} className="p-4 flex justify-between gap-3">
               <div>
-                <p className="font-medium text-sm">{p.project?.title || "Project"} · {p.channel}</p>
-                <p className="muted text-xs mt-1">{p.scheduled_at ? new Date(p.scheduled_at).toLocaleString() : "Not scheduled"}</p>
-                {p.publication_url && <a className="accent text-xs" href={p.publication_url} target="_blank" rel="noreferrer">Open publication ↗</a>}
+                <p className="font-medium text-sm">{p.project?.title || t("Project")} · {p.channel}</p>
+                <p className="muted text-xs mt-1">{p.scheduled_at ? new Date(p.scheduled_at).toLocaleString() : t("Not scheduled")}</p>
+                {p.publication_url && <a className="accent text-xs" href={p.publication_url} target="_blank" rel="noreferrer">{t("Open publication ↗")}</a>}
                 {p.status !== "published" && (
                   <form action={publishPublication} className="mt-3 flex gap-2">
                     <input type="hidden" name="id" value={p.id} />
-                    <input name="url" required type="url" placeholder="Published URL" className="bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} />
-                    <button className="border rounded-lg px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>Mark published</button>
+                    <input name="url" required type="url" placeholder={t("Published URL")} className="bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} />
+                    <button className="border rounded-lg px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>{t("Mark published")}</button>
                   </form>
                 )}
               </div>
-              <span className="muted text-xs">{p.status}</span>
+              <span className="muted text-xs">{t(p.status)}</span>
             </div>
           ))}
         </div>
       ) : (
-        <div className="panel p-8 text-center muted text-sm">No publication records yet.</div>
+        <div className="panel p-8 text-center muted text-sm">{t("No publication records yet.")}</div>
       )}
     </main>
   );
