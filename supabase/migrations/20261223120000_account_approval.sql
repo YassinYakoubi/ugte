@@ -1,5 +1,8 @@
 -- New profiles require an explicit approval before the workspace can be used.
 alter table public.profiles alter column account_status set default 'pending';
+alter table public.profiles drop constraint if exists profiles_account_status_check;
+alter table public.profiles add constraint profiles_account_status_check
+  check (account_status in ('pending', 'active', 'suspended'));
 
 create or replace function public.force_new_profiles_pending()
 returns trigger

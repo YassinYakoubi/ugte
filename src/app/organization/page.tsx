@@ -71,7 +71,7 @@ export default async function Organization() {
   const { data: ownRolePermissions } = roleRows?.length
     ? await supabase.from("role_permissions").select("permission_id").in("role_id", roleRows.map((row: any) => row.role_id))
     : { data: [] };
-  const canManageRoles = isSuperAdmin || roleRows?.some((r: any) => r.role_id === "general_moderator") || ownRolePermissions?.some((permission: any) => permission.permission_id === "roles.manage");
+  const canManageRoles = isSuperAdmin || roleRows?.some((r: any) => ["general_moderator", "moderator", "content_moderator"].includes(r.role_id)) || ownRolePermissions?.some((permission: any) => permission.permission_id === "roles.manage");
   const directoryRows = directory.data || [];
   const departmentMembers = (departmentName: string, roleId: string) => directoryRows
     .filter((row: any) => row.department_name === departmentName && row.role_id === roleId)
