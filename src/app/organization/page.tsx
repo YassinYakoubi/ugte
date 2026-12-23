@@ -76,11 +76,10 @@ export default async function Organization() {
   const departmentMembers = (departmentName: string, roleId: string) => directoryRows
     .filter((row: any) => row.department_name === departmentName && row.role_id === roleId)
     .map((row: any) => row.display_name);
-  const organizationRoles = ["super_admin", "general_moderator", "campus_coordinator", "quality_reviewer", "platform_developer"];
+  const organizationRoles = ["super_admin", "general_moderator", "quality_reviewer", "platform_developer"];
   const organizationRoleNames: Record<string, string> = {
     super_admin: "Super Admin",
     general_moderator: "Central Coordinator",
-    campus_coordinator: "Campus Coordinator",
     quality_reviewer: "Quality Reviewer",
     platform_developer: "Platform Developer",
   };
