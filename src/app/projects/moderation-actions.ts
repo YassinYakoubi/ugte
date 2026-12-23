@@ -9,7 +9,7 @@ export async function deleteProject(formData: FormData) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Sign in required.");
-  const { error } = await supabase.from("projects").delete().eq("id", id);
+  const { error } = await supabase.rpc("moderator_delete_project", { target_project_id: id });
   if (error) throw new Error("Could not delete project. Check that you have moderator permissions.");
   revalidatePath("/");
   revalidatePath("/projects");
