@@ -67,7 +67,7 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
   const [selected, setSelected] = useState<WorkflowItem | null>(null);
   const [showOther, setShowOther] = useState(false);
   const [altTab, setAltTab] = useState<string>("all");
-  const [mobileStage, setMobileStage] = useState("idea_intake");
+  const [mobileStage, setMobileStage] = useState<string>(() => STAGES.find(stage => items.some(item => item.stage === stage.id))?.id || STAGES[0].id);
 
   const departments = useMemo(() => [...new Set(items.map(item => item.department).filter(Boolean))].sort(), [items]);
   const campuses = useMemo(() => [...new Set(items.map(item => item.campus).filter(Boolean))].sort(), [items]);
@@ -112,13 +112,13 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
     <header className="border-b px-4 py-4 md:px-6" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0"><div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-md font-bold text-black" style={{ background: "var(--accent)" }}>U</span><h2 className="text-lg font-semibold">{t("Organization workflow")}</h2></div><p className="muted mt-1 text-xs">{t("Ideas move through selection into production, review, publication, and evaluation.")}</p></div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="workflow-overview-actions flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}><CircleDot size={13} className="accent" />{activeCount} {t("active")}</span>
           <button type="button" onClick={() => setAttentionOnly(value => !value)} aria-pressed={attentionOnly} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs ${attentionOnly ? "text-red-200" : "text-red-300"}`} style={{ borderColor: "var(--border)", background: attentionOnly ? "rgba(248,113,113,.14)" : "transparent" }}><AlertTriangle size={14} />{attentionCount} {t("blocked / overdue")}</button>
           <div role="tablist" aria-label={t("Work type")} className="flex rounded-lg border p-1" style={{ borderColor: "var(--border)" }}>{(["all", "idea", "project"] as const).map(mode => <button key={mode} role="tab" aria-selected={viewMode === mode} onClick={() => setViewMode(mode)} className={`rounded-md px-3 py-1.5 text-xs ${viewMode === mode ? "text-black" : "muted"}`} style={viewMode === mode ? { background: "var(--accent)" } : undefined}>{t(mode === "all" ? "All work" : mode === "idea" ? "Ideas" : "Content projects")}</button>)}</div>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="workflow-filter-controls mt-4 flex flex-wrap items-center gap-2">
         <label className="relative min-w-52 flex-1 sm:max-w-xs"><Search size={15} className="muted absolute left-3 top-1/2 -translate-y-1/2"/><input aria-label={t("Search workflow items")} value={search} onChange={e => setSearch(e.target.value)} placeholder={t("Search title, ID, owner…")} className="w-full rounded-lg border bg-transparent py-2 pl-9 pr-3 text-xs outline-none" style={{ borderColor: "var(--border)" }}/></label>
         <select aria-label={t("Filter by department")} value={department} onChange={e => setDepartment(e.target.value)} className="rounded-lg border bg-transparent px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}><option value="all">{t("All departments")}</option>{departments.map(value => <option key={value}>{value}</option>)}</select>
         <select aria-label={t("Filter by campus")} value={campus} onChange={e => setCampus(e.target.value)} className="rounded-lg border bg-transparent px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}><option value="all">{t("All campuses")}</option>{campuses.map(value => <option key={value}>{value}</option>)}</select>
@@ -128,8 +128,8 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
       </div>
     </header>
 
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 md:px-6" style={{ borderColor: "var(--border)", background: "var(--bg)" }}>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs"><Metric label={t("Active ideas")} value={filtered.filter(i => i.type === "idea").length}/><Metric label={t("Active projects")} value={filtered.filter(i => i.type === "project" && i.stage !== "completed").length} accent/><Metric label={t("Awaiting review")} value={reviewCount}/><Metric label={t("Overdue")} value={overdueCount} alert/><Metric label={t("Completed")} value={completedCount} success/></div>
+    <div className="workflow-summary flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 md:px-6" style={{ borderColor: "var(--border)", background: "var(--bg)" }}>
+      <div className="workflow-metric-list flex flex-wrap gap-x-5 gap-y-2 text-xs"><Metric label={t("Active ideas")} value={filtered.filter(i => i.type === "idea").length}/><Metric label={t("Active projects")} value={filtered.filter(i => i.type === "project" && i.stage !== "completed").length} accent/><Metric label={t("Awaiting review")} value={reviewCount}/><Metric label={t("Overdue")} value={overdueCount} alert/><Metric label={t("Completed")} value={completedCount} success/></div>
       <button type="button" onClick={() => setShowOther(true)} className="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}><Layers3 size={14}/> {t("Other statuses")} <span className="rounded px-1.5 py-0.5" style={{ background: "var(--elevated)" }}>{items.filter(i => i.altStatus).length}</span></button>
     </div>
 
@@ -164,7 +164,7 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
 }
 
 function Metric({ label, value, accent, alert, success }: { label: string; value: number; accent?: boolean; alert?: boolean; success?: boolean }) {
-  return <span className="inline-flex items-center gap-2"><span className="muted">{label}</span><b className={alert ? "text-red-300" : success ? "text-green-300" : accent ? "accent" : ""}>{value}</b></span>;
+  return <span className="workflow-metric inline-flex items-center gap-2"><span className="muted">{label}</span><b className={alert ? "text-red-300" : success ? "text-green-300" : accent ? "accent" : ""}>{value}</b></span>;
 }
 
 function Detail({ label, value }: { label: string; value: string }) { return <div><dt className="muted">{label}</dt><dd className="mt-1 font-medium">{value}</dd></div>; }

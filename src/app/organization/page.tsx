@@ -156,9 +156,9 @@ export default async function Organization() {
               <div className="flex items-center gap-3">
                 <span className="muted text-xs">{t(m.account_status)}</span>
                 {isSuperAdmin && (
-                  <form action={generateUserPassword} className="flex items-center gap-2">
+                  <form action={generateUserPassword} className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                     <input type="hidden" name="target_user_id" value={m.id} />
-                    <input required minLength={8} name="new_password" type="password" placeholder={t("New password")} className="bg-transparent border rounded-lg p-1.5 text-xs" style={{ borderColor: "var(--border)" }} />
+                    <input required minLength={8} name="new_password" type="password" placeholder={t("New password")} className="min-w-0 flex-1 bg-transparent border rounded-lg p-1.5 text-xs sm:flex-none" style={{ borderColor: "var(--border)" }} />
                     <button className="border rounded-lg px-2.5 py-1.5 text-xs font-semibold" style={{ borderColor: "var(--border)" }}>{t("Set password")}</button>
                   </form>
                 )}

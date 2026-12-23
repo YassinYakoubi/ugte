@@ -83,15 +83,15 @@ export default async function Publications() {
       {pubs.data?.length ? (
         <div className="panel divide-y" style={{ borderColor: "var(--border)" }}>
           {pubs.data.map((p: any) => (
-            <div key={p.id} className="p-4 flex justify-between gap-3">
-              <div>
+            <div key={p.id} className="p-4 flex flex-wrap justify-between gap-3">
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-sm">{p.project?.title || t("Project")} · {p.channel}</p>
                 <p className="muted text-xs mt-1">{p.scheduled_at ? new Date(p.scheduled_at).toLocaleString() : t("Not scheduled")}</p>
                 {p.publication_url && <a className="accent text-xs" href={p.publication_url} target="_blank" rel="noreferrer">{t("Open publication ↗")}</a>}
                 {p.status !== "published" && (
-                  <form action={publishPublication} className="mt-3 flex gap-2">
+                  <form action={publishPublication} className="mt-3 flex w-full flex-wrap gap-2">
                     <input type="hidden" name="id" value={p.id} />
-                    <input name="url" required type="url" placeholder={t("Published URL")} className="bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} />
+                    <input name="url" required type="url" placeholder={t("Published URL")} className="min-w-0 flex-1 bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} />
                     <button className="border rounded-lg px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>{t("Mark published")}</button>
                   </form>
                 )}

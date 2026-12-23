@@ -33,7 +33,7 @@ export default function AppShell({ children, workspaceAccess }: { children: Reac
   ];
 
   return (
-    <div className="app-shell min-h-dvh w-full min-w-0 flex flex-col overflow-x-hidden md:flex-row">
+    <div className="app-shell min-h-dvh w-full min-w-0 flex flex-col md:flex-row">
       {/* Mobile Header with Sandwich Menu */}
       <header className="md:hidden flex items-center justify-between p-4 border-b bg-[var(--surface,#141721)] sticky top-0 z-30" style={{ borderColor: "var(--border)" }}>
         <div className="flex items-center gap-2.5">
@@ -107,7 +107,7 @@ export default function AppShell({ children, workspaceAccess }: { children: Reac
       {/* Main Content Area + Footer Logo */}
       <div className="flex min-h-dvh w-full min-w-0 flex-1 flex-col">
         {!desktopSidebarOpen && <div className="hidden items-center border-b px-3 py-2 md:flex" style={{ borderColor: "var(--border)" }}><button type="button" onClick={() => setDesktopSidebarOpen(true)} aria-label={t("Open sidebar")} title={t("Open sidebar")} className="muted inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs hover:bg-white/5" style={{ borderColor: "var(--border)" }}><PanelLeftOpen size={16}/> {t("Open workspace menu")}</button></div>}
-        <main className="w-full min-w-0 flex-1 overflow-x-hidden">
+        <main className="w-full min-w-0 flex-1">
           {children}
         </main>
         <FooterLogo />
