@@ -7,11 +7,13 @@ export type WorkspaceSection = "ideas" | "tasks" | "reviews" | "projects" | "pub
 export type WorkspaceAccess = Record<WorkspaceSection, boolean> & {
   organization: true;
   notifications: true;
+  accountApproved: boolean;
 };
 
 export async function getWorkspaceAccess(): Promise<WorkspaceAccess> {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user ? await supabase.from("profiles").select("account_status").eq("id", user.id).maybeSingle() : { data: null };
   const roleRows = user
     ? (await supabase.from("user_roles").select("role_id").eq("user_id", user.id).is("revoked_at", null)).data || []
     : [];
@@ -35,11 +37,18 @@ export async function getWorkspaceAccess(): Promise<WorkspaceAccess> {
     organizationRoles: isAdmin || isCentralCoordinator || hasAnyPermission("roles.manage"),
     organization: true,
     notifications: true,
+    accountApproved: !user || profile?.account_status === "active",
   };
 }
 
 export async function requireWorkspaceSection(section: WorkspaceSection) {
   const access = await getWorkspaceAccess();
+  if (!access.accountApproved) redirect("/pending-approval");
   if (!access[section]) redirect("/");
   return access;
+}
+
+export async function requireApprovedAccount() {
+  const access = await getWorkspaceAccess();
+  if (!access.accountApproved) redirect("/pending-approval");
 }

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import DeliverableAssignmentForm from "@/components/DeliverableAssignmentForm";
 import { respondToAssignment, submitVersion } from "./actions";
+import { deleteProject } from "./moderation-actions";
 import { getServerLanguage } from "@/lib/serverLanguage";
 import { requireWorkspaceSection } from "@/lib/workspaceAccess";
 
@@ -30,6 +31,7 @@ export default async function Projects() {
   const departmentManagerRoles = ownRoles.filter((role) => permissions.some((link) => link.role_id === role.role_id && link.permission_id === "tasks.manage_department"));
   const canManageAllDepartmentsByTaskRole = departmentManagerRoles.some((role) => !role.department_id);
   const manageableDepartmentIds = new Set(departmentManagerRoles.map((role) => role.department_id).filter(Boolean));
+  const canDeleteProjects = ownRoles.some((role) => ["super_admin", "general_moderator", "moderator", "content_moderator"].includes(role.role_id));
   const assignableDepartments = canManageAllDepartments || canManageAllDepartmentsByTaskRole ? departments : departments.filter((department) => manageableDepartmentIds.has(department.id));
 
   const ideaIds = projects.map((project) => project.idea_id);
@@ -90,7 +92,7 @@ export default async function Projects() {
       <h2 className="font-semibold mb-3">{t("Projects and deliverables")}</h2>
       {projects.length ? <div className="space-y-4">{projects.map((project: any) => (
         <section className="panel p-5" key={project.id}>
-          <div className="flex justify-between gap-3"><div><h3 className="font-semibold">{project.title}</h3><p className="muted text-xs mt-1">{project.idea?.title || t("Idea")} · {t(project.status)}</p></div><span className="muted text-xs">{project.deliverables?.length || 0} {t("deliverables")}</span></div>
+          <div className="flex justify-between gap-3"><div><h3 className="font-semibold">{project.title}</h3><p className="muted text-xs mt-1">{project.idea?.title || t("Idea")} · {t(project.status)}</p></div><div className="flex items-center gap-3"><span className="muted text-xs">{project.deliverables?.length || 0} {t("deliverables")}</span>{canDeleteProjects && <form action={deleteProject}><input type="hidden" name="id" value={project.id}/><button className="text-xs text-red-400">{t("Delete project")}</button></form>}</div></div>
           {project.deliverables?.map((deliverable: any) => <div id={`deliverable-${deliverable.id}`} key={deliverable.id} className="mt-4 pt-4 border-t scroll-mt-20" style={{ borderColor: "var(--border)" }}>
             <p className="text-sm">{deliverable.title}</p>
             <p className="muted text-xs mt-1">{t(deliverable.status)} · v{deliverable.current_version} · {deliverable.due_at ? new Date(deliverable.due_at).toLocaleDateString() : t("No deadline")}</p>

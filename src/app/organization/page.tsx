@@ -5,6 +5,7 @@ import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getServerLanguage } from "@/lib/serverLanguage";
+import { requireApprovedAccount } from "@/lib/workspaceAccess";
 
 async function generateUserPassword(formData: FormData) {
   "use server";
@@ -38,7 +39,20 @@ async function generateUserPassword(formData: FormData) {
   revalidatePath("/organization");
 }
 
+async function approveMember(formData: FormData) {
+  "use server";
+  const userId = String(formData.get("user_id") || "");
+  if (!userId) throw new Error("Member ID is required.");
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { error } = await supabase.rpc("approve_member_account", { target_user_id: userId });
+  if (error) throw new Error(error.message);
+  revalidatePath("/organization");
+}
+
 export default async function Organization() {
+  await requireApprovedAccount();
   const { t } = await getServerLanguage();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -155,6 +169,7 @@ export default async function Organization() {
               </div>
               <div className="flex items-center gap-3">
                 <span className="muted text-xs">{t(m.account_status)}</span>
+                {canManageRoles && m.account_status === "pending" && <form action={approveMember}><input type="hidden" name="user_id" value={m.id}/><button className="rounded-lg border px-3 py-1.5 text-xs text-emerald-400" style={{borderColor:"var(--border)"}}>{t("Approve account")}</button></form>}
                 {isSuperAdmin && (
                   <form action={generateUserPassword} className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                     <input type="hidden" name="target_user_id" value={m.id} />

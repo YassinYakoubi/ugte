@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import OrganizationWorkflowBoard, { type WorkflowItem } from "@/components/OrganizationWorkflowBoard";
 import { getServerLanguage } from "@/lib/serverLanguage";
+import { requireApprovedAccount } from "@/lib/workspaceAccess";
 
 function workflowStage(status: string | null | undefined) {
   if (status === "selection") return "selection";
@@ -115,6 +116,7 @@ function buildWorkflowItems(data: {
 }
 
 export default async function Home() {
+  await requireApprovedAccount();
   const { t } = await getServerLanguage();
   const supabase = await createClient();
   const {data:{user}} = await supabase.auth.getUser();
