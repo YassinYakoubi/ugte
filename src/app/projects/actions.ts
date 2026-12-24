@@ -14,7 +14,6 @@ export async function createDeliverable(formData: FormData) {
   const description = String(formData.get("description") || "").trim();
   const type = String(formData.get("deliverable_type") || "").trim();
   const dueValue = String(formData.get("due_at") || "");
-  const requiresExternalUrl = formData.get("requires_external_url") === "true";
   const departmentIds = formData.getAll("department_ids").map(String);
   const specialistAssignments = formData.getAll("specialist_assignments").map(String).map((value) => {
     const [departmentId, specialistId, extra] = value.split("|");
@@ -46,7 +45,6 @@ export async function createDeliverable(formData: FormData) {
     assigned_department_ids: departmentIds,
     assigned_specialist_department_ids: assignmentDepartmentIds,
     assigned_specialist_ids: specialistIds,
-    target_requires_external_url: requiresExternalUrl,
   });
   if (error) throw new Error(error.message);
   revalidatePath("/projects");
@@ -63,14 +61,22 @@ export async function submitVersion(formData: FormData) {
   const externalUrlInput = String(formData.get("external_url") || "").trim();
   if (notes.length < 5) throw new Error("Describe the submitted work.");
 
-  const [{ data: deliverable, error }, { data: assignment }] = await Promise.all([
-    supabase.from("deliverables").select("id,current_version,owner_id,requires_external_url").eq("id", id).single(),
-    supabase.from("deliverable_contributors").select("deliverable_id,response_status").eq("deliverable_id", id).eq("user_id", user.id).eq("response_status", "accepted").limit(1).maybeSingle(),
+  const [{ data: deliverable, error }, { data: assignments }] = await Promise.all([
+    supabase.from("deliverables").select("id,current_version,owner_id,department_id").eq("id", id).single(),
+    supabase.from("deliverable_contributors").select("department_id").eq("deliverable_id", id).eq("user_id", user.id),
   ]);
-  if (error || !deliverable || (deliverable.owner_id !== user.id && !assignment)) {
+  if (error || !deliverable || (deliverable.owner_id !== user.id && !assignments?.length)) {
     throw new Error("You are not assigned to this deliverable.");
   }
-  if (deliverable.requires_external_url && !externalUrlInput) {
+  const assignmentDepartmentIds = [...new Set((assignments || []).map((assignment) => assignment.department_id))];
+  const departmentIds = assignmentDepartmentIds.length ? assignmentDepartmentIds : [deliverable.department_id];
+  const { data: assignedDepartments } = departmentIds.length
+    ? await supabase.from("departments").select("slug").in("id", departmentIds)
+    : { data: [] };
+  const requiresExternalUrl = (assignedDepartments || []).some((department) => [
+    "audiovisual-production", "graphic-design", "research-editorial", "strategy-development",
+  ].includes(department.slug));
+  if (requiresExternalUrl && !externalUrlInput) {
     throw new Error("Add the work link before submitting this deliverable.");
   }
   let externalUrl: string | null = null;

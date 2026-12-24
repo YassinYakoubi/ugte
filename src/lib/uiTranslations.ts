@@ -69,6 +69,11 @@ const arabic: Record<string, string> = Object.assign({}, {
     "Enable for posts, reels, designs, or other work submitted by URL. Leave off for reviews and tasks without a link.": "فعّل هذا الخيار للمنشورات والمقاطع والتصاميم والأعمال التي تُسلّم عبر رابط. اتركه مغلقاً للمراجعات والمهام التي لا تحتاج إلى رابط.",
     "Paste a link to your work (Google Drive or preview)": "أضف رابط عملك (Google Drive أو معاينة)",
     "Open submitted work ↗": "فتح العمل المقدّم ↗"
+  }, {
+    "A work link will be required for this department assignment.": "سيكون رابط العمل مطلوباً لهذا الإسناد إلى القسم.",
+    "Paste a link to the created content": "أضف رابط المحتوى المُنشأ",
+    "Paste a link to the research or strategy document": "أضف رابط المستند البحثي أو الاستراتيجي",
+    "Paste a link to the related work": "أضف رابط العمل ذي الصلة"
   });
 
 export function localize(lang: UiLang, text: string): string {
