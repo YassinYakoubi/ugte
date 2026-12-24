@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowRight, CircleDot, Layers3, Maximize2, Minimize2, Minus, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import { useTranslation } from "@/lib/LanguageContext";
 import { useBoardCamera } from "./useBoardCamera";
@@ -74,7 +74,7 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
   }), [items, viewMode, department, campus, dateRange, statusFilter, attentionOnly, search, now]);
 
   const cam = useBoardCamera(`${filtered.map(i => i.id).join()}|${fullScreen}`);
-  const far = cam.view.k < 0.45;
+  const far = cam.far;
   const otherItems = items.filter(i => i.altStatus && (altTab === "all" || i.altStatus === altTab));
   const activeCount = filtered.filter(i => i.stage !== "completed").length;
   const overdueCount = filtered.filter(i => isOverdue(i, now)).length;
@@ -129,15 +129,15 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
     <nav className="flex shrink-0 gap-1 overflow-x-auto border-b px-2 py-1" style={line} aria-label={t("Workflow stage navigation")}>{STAGES.map(stage => <button key={stage.id} type="button" onClick={() => cam.focusStage(stage.id)} className="min-h-9 shrink-0 rounded-md px-2.5 text-xs hover:bg-white/5"><span className="muted">{t(stage.name)}</span><span className="accent ml-2">{filtered.filter(i => i.stage === stage.id).length}</span></button>)}</nav>
 
     <div className="relative min-h-0 flex-1" style={{ background: "var(--bg)" }}>
-      <div ref={cam.viewportRef} {...cam.handlers} dir="ltr" tabIndex={0} aria-label={t("Workflow board. Drag to move, pinch or use the buttons to zoom.")} className="absolute inset-0 cursor-grab select-none overflow-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400 active:cursor-grabbing" style={{ touchAction: "none", backgroundImage: "radial-gradient(var(--border) 1px, transparent 1px)", backgroundSize: `${Math.max(14, 28 * cam.view.k)}px ${Math.max(14, 28 * cam.view.k)}px`, backgroundPosition: `${cam.view.x}px ${cam.view.y}px` }}>
-        <div ref={cam.boardRef} className={`absolute left-0 top-0 flex w-max items-stretch gap-8 ${cam.animate ? "transition-transform duration-300 motion-reduce:transition-none" : ""}`} style={{ transformOrigin: "0 0", transform: `translate(${cam.view.x}px, ${cam.view.y}px) scale(${cam.view.k})`, minHeight: cam.minBoardHeight, "--inv": 1 / cam.view.k } as CSSProperties}>
+      <div ref={cam.viewportRef} {...cam.handlers} dir="ltr" tabIndex={0} aria-label={t("Workflow board. Drag to move, pinch or use the buttons to zoom.")} className="absolute inset-0 cursor-grab select-none overflow-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400 active:cursor-grabbing" style={{ touchAction: "none", backgroundImage: "radial-gradient(var(--border) 1px, transparent 1px)" }}>
+        <div ref={cam.boardRef} className={`absolute left-0 top-0 flex w-max items-stretch gap-8`} style={{ transformOrigin: "0 0", minHeight: cam.minBoardHeight }}>
           {STAGES.map((stage, index) => {
             const stageItems = filtered.filter(i => i.stage === stage.id);
             const alerts = stageItems.filter(i => isOverdue(i, now) || i.statusKey === "blocked").length;
             return <section key={stage.id} data-stage-id={stage.id} aria-label={`${t(stage.name)}, ${stageItems.length} ${t("items")}`} className="relative flex w-64 flex-col rounded-xl border" style={{ ...line, background: "var(--surface)" }}>
               <header className="border-b p-3" style={line}><p className="muted text-[11px]">{t(stage.phase)}</p><h3 className="mt-1 flex justify-between gap-2 text-sm font-semibold"><span>{t(stage.name)}</span><span className="accent">{stageItems.length}</span></h3><p className="muted mt-1 text-[11px]">{t(stage.description)}</p></header>
               <div className={`flex flex-col gap-2 p-2 ${far ? "invisible" : ""}`}>{stageItems.length ? stageItems.map(item => <WorkflowCard key={`${item.type}-${item.id}`} item={item} now={now} onOpen={() => setSelected(item)}/>) : <p className="muted rounded-lg border border-dashed p-4 text-center text-xs" style={line}>{t("No work in this stage")}</p>}</div>
-              {far && <button type="button" onClick={() => cam.focusStage(stage.id)} className="absolute inset-0 flex flex-col items-center rounded-xl pt-[20%] font-semibold" style={{ background: "var(--surface)", gap: "calc(10px * var(--inv))" }}>
+              {far && <button type="button" onClick={() => cam.focusStage(stage.id)} className="absolute inset-0 flex cursor-pointer flex-col items-center rounded-xl border-2 border-transparent bg-[var(--surface)] pt-[20%] font-semibold transition-colors hover:border-amber-400 hover:bg-[var(--elevated)]" style={{ gap: "calc(10px * var(--inv))" }}>
                 <span className="accent" style={{ fontSize: "calc(18px * var(--inv))" }}>{stageItems.length}</span>
                 <span style={{ fontSize: "calc(13px * var(--inv))", writingMode: "vertical-rl" }}>{t(stage.name)}</span>
                 {alerts > 0 && <span className="text-red-300" style={{ fontSize: "calc(12px * var(--inv))" }}>!{alerts}</span>}
@@ -150,9 +150,9 @@ export default function OrganizationWorkflowBoard({ items, asOf }: { items: Work
 
       <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-xl border p-1 shadow-xl" style={{ ...line, background: "var(--surface)", marginBottom: "env(safe-area-inset-bottom, 0px)" }}>
         <button type="button" aria-label={t("Zoom out")} onClick={() => cam.zoomBy(1 / 1.3)} className={iconButton}><Minus size={16}/></button>
-        <span className="w-11 text-center font-mono text-xs">{Math.round(cam.view.k * 100)}%</span>
+        <span ref={cam.zoomLabel} className="w-11 text-center font-mono text-xs"/>
         <button type="button" aria-label={t("Zoom in")} onClick={() => cam.zoomBy(1.3)} className={iconButton}><Plus size={16}/></button>
-        <button type="button" onClick={cam.fit} className="h-10 rounded-lg px-3 text-xs hover:bg-white/5">{t("Fit")}</button>
+        <button type="button" onClick={() => cam.fit()} className="h-10 rounded-lg px-3 text-xs hover:bg-white/5">{t("Fit")}</button>
         <button type="button" aria-label={t(fullScreen ? "Exit full screen" : "Full screen")} onClick={() => setFullScreen(v => !v)} className={iconButton}>{fullScreen ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button>
       </div>
     </div>
@@ -182,7 +182,7 @@ function Detail({ label, value }: { label: string; value: string }) { return <di
 function WorkflowCard({ item, now, onOpen }: { item: WorkflowItem; now: number; onOpen: () => void }) {
   const { t } = useTranslation();
   const statusKey = isOverdue(item, now) ? "overdue" : item.statusKey;
-  return <button type="button" onClick={onOpen} className="flex w-full flex-col gap-2 rounded-lg border p-3 text-left transition hover:-translate-y-0.5 hover:border-amber-400/60 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 motion-reduce:transform-none" style={{ ...line, background: "var(--bg)" }}>
+  return <button type="button" onClick={onOpen} className="flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-[color:var(--border)] bg-[var(--bg)] p-3 text-left transition hover:-translate-y-1 hover:border-amber-400 hover:bg-[var(--elevated)] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 motion-reduce:transform-none">
     <div className="flex items-center justify-between gap-2"><span className="flex min-w-0 items-center gap-2"><span className={`h-2 w-2 shrink-0 rounded-full ${item.priority === "high" || item.priority === "urgent" ? "bg-red-400" : item.priority === "normal" ? "bg-amber-400" : "bg-white/30"}`}/><span className="accent truncate font-mono text-[10px]">{item.displayId}</span></span><span className={`shrink-0 rounded px-2 py-1 text-[9px] ${statusColor[statusKey]}`}>{t(statusKey === "overdue" ? "Overdue" : item.statusLabel)}</span></div>
     <div><h4 className="line-clamp-2 text-xs font-semibold leading-5">{item.title}</h4><p className="muted mt-1 line-clamp-2 text-[10px]">{item.type === "project" && item.relatedId ? `From ${item.relatedId} · ` : ""}{item.description}</p></div>
     {item.type === "project" && item.progress !== null && <div><div className="muted mb-1 flex justify-between text-[9px]"><span>{item.taskSummary}</span><span>{item.progress}%</span></div><div className="h-1 overflow-hidden rounded bg-white/10"><span className="block h-full rounded" style={{ width: `${item.progress}%`, background: "var(--accent)" }}/></div></div>}
