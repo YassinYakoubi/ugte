@@ -14,6 +14,7 @@ export async function createDeliverable(formData: FormData) {
   const description = String(formData.get("description") || "").trim();
   const type = String(formData.get("deliverable_type") || "").trim();
   const dueValue = String(formData.get("due_at") || "");
+  const requiresExternalUrl = formData.get("requires_external_url") === "true";
   const departmentIds = formData.getAll("department_ids").map(String);
   const specialistAssignments = formData.getAll("specialist_assignments").map(String).map((value) => {
     const [departmentId, specialistId, extra] = value.split("|");
@@ -45,6 +46,7 @@ export async function createDeliverable(formData: FormData) {
     assigned_department_ids: departmentIds,
     assigned_specialist_department_ids: assignmentDepartmentIds,
     assigned_specialist_ids: specialistIds,
+    target_requires_external_url: requiresExternalUrl,
   });
   if (error) throw new Error(error.message);
   revalidatePath("/projects");
@@ -58,18 +60,32 @@ export async function submitVersion(formData: FormData) {
   if (!user) redirect("/login");
   const id = String(formData.get("id") || "");
   const notes = String(formData.get("notes") || "").trim();
+  const externalUrlInput = String(formData.get("external_url") || "").trim();
   if (notes.length < 5) throw new Error("Describe the submitted work.");
 
   const [{ data: deliverable, error }, { data: assignment }] = await Promise.all([
-    supabase.from("deliverables").select("id,current_version,owner_id").eq("id", id).single(),
+    supabase.from("deliverables").select("id,current_version,owner_id,requires_external_url").eq("id", id).single(),
     supabase.from("deliverable_contributors").select("deliverable_id,response_status").eq("deliverable_id", id).eq("user_id", user.id).eq("response_status", "accepted").limit(1).maybeSingle(),
   ]);
   if (error || !deliverable || (deliverable.owner_id !== user.id && !assignment)) {
     throw new Error("You are not assigned to this deliverable.");
   }
+  if (deliverable.requires_external_url && !externalUrlInput) {
+    throw new Error("Add the work link before submitting this deliverable.");
+  }
+  let externalUrl: string | null = null;
+  if (externalUrlInput) {
+    try {
+      const parsedUrl = new URL(externalUrlInput);
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) throw new Error("Unsupported URL protocol");
+      externalUrl = parsedUrl.toString();
+    } catch {
+      throw new Error("Enter a valid HTTP or HTTPS link to the work.");
+    }
+  }
   const next = deliverable.current_version + 1;
   const { error: versionError } = await supabase.from("deliverable_versions").insert({
-    deliverable_id: id, version_number: next, submitted_by: user.id, notes,
+    deliverable_id: id, version_number: next, submitted_by: user.id, notes, external_url: externalUrl,
   });
   if (versionError) throw new Error(versionError.message);
   const { error: updateError } = await supabase.from("deliverables").update({ current_version: next, status: "submitted" }).eq("id", id);

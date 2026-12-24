@@ -65,6 +65,10 @@ export default function DeliverableAssignmentForm({ projects, departments, speci
       <input required name="title" minLength={2} maxLength={180} placeholder={t("Deliverable title")} className={fieldClass} style={fieldStyle} />
       <input required name="deliverable_type" minLength={2} maxLength={100} placeholder={t("Type: script, carousel, reel…")} className={fieldClass} style={fieldStyle} />
       <input type="datetime-local" name="due_at" className={fieldClass} style={fieldStyle} />
+      <label className="md:col-span-2 flex cursor-pointer items-start gap-2 rounded-lg border p-3 text-sm" style={fieldStyle}>
+        <input type="checkbox" name="requires_external_url" value="true" className="mt-0.5" />
+        <span><span className="block font-medium">{t("Require a link to the completed work")}</span><span className="muted mt-1 block text-xs">{t("Enable for posts, reels, designs, or other work submitted by URL. Leave off for reviews and tasks without a link.")}</span></span>
+      </label>
       <textarea name="description" maxLength={5000} placeholder={t("Description (optional)")} className={`${fieldClass} md:col-span-2`} style={fieldStyle} rows={2} />
 
       <fieldset className="md:col-span-2 border rounded-lg p-3" style={fieldStyle}>

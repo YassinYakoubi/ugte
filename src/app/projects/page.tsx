@@ -21,7 +21,7 @@ export default async function Projects() {
     supabase.from("user_roles").select("role_id,department_id").eq("user_id", user.id).is("revoked_at", null),
     supabase.from("role_permissions").select("role_id,permission_id"),
     supabase.from("user_roles").select("user_id,department_id,campus_id").eq("role_id", "team_specialist").is("revoked_at", null),
-    supabase.from("deliverables").select("id,title,status,current_version,due_at,owner_id,project:projects!deliverables_project_id_fkey(title)").eq("owner_id", user.id).order("due_at"),
+    supabase.from("deliverables").select("id,title,status,current_version,due_at,owner_id,requires_external_url,project:projects!deliverables_project_id_fkey(title)").eq("owner_id", user.id).order("due_at"),
   ]);
   const projects = projectsResult.data || [];
   const departments = depsResult.data || [];
@@ -72,7 +72,7 @@ export default async function Projects() {
     const existing = new Set(myDeliverables.map((deliverable) => deliverable.id));
     const additionalIds = [...myIds].filter((id) => !existing.has(id));
     if (additionalIds.length) {
-      const { data } = await supabase.from("deliverables").select("id,title,status,current_version,due_at,owner_id,project:projects!deliverables_project_id_fkey(title)").in("id", additionalIds).order("due_at");
+      const { data } = await supabase.from("deliverables").select("id,title,status,current_version,due_at,owner_id,requires_external_url,project:projects!deliverables_project_id_fkey(title)").in("id", additionalIds).order("due_at");
       myDeliverables.push(...(data || []));
     }
   }
@@ -109,7 +109,7 @@ export default async function Projects() {
         <div className="flex justify-between gap-3"><div><p className="text-sm font-medium">{deliverable.title}</p><p className="muted text-xs mt-1">{deliverable.project?.title} · {t(deliverable.status)} · v{deliverable.current_version}</p></div><span className="muted text-xs">{deliverable.due_at ? new Date(deliverable.due_at).toLocaleDateString() : t("No deadline")}</span></div>
         {assignment?.status === "pending" && <div className="mt-3 rounded-lg border p-3" style={{ borderColor: "var(--border)" }}><p className="text-xs font-medium">{t("This assignment needs your response.")}</p><form action={respondToAssignment} className="mt-2 space-y-2"><input type="hidden" name="id" value={deliverable.id} /><textarea name="response_note" maxLength={1000} rows={2} placeholder={t("Optional note for the assigning moderator")} className="w-full bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} /><div className="flex gap-2"><button name="decision" value="accepted" className="rounded-lg px-3 py-2 text-xs font-semibold text-black" style={{ background: "var(--accent)" }}>{t("Accept task")}</button><button name="decision" value="rejected" className="border rounded-lg px-3 py-2 text-xs text-red-400" style={{ borderColor: "var(--border)" }}>{t("Reject task")}</button></div></form></div>}
         {assignment && assignment.status !== "pending" && <p className="muted text-xs mt-3">{t("Assignment ")}{t(assignment.status)}{assignment.note ? ` · ${assignment.note}` : ""}</p>}
-        {(!assignment || assignment.status === "accepted") && ["draft", "in_progress", "revision_requested"].includes(deliverable.status) && <form action={submitVersion} className="mt-3 flex flex-wrap gap-2"><input type="hidden" name="id" value={deliverable.id} /><input name="notes" required minLength={5} placeholder={t("Describe your new version…")} className="flex-1 min-w-48 bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} /><button className="border rounded-lg px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>{t("Submit for review")}</button></form>}
+        {(!assignment || assignment.status === "accepted") && ["draft", "in_progress", "revision_requested"].includes(deliverable.status) && <form action={submitVersion} className="mt-3 flex flex-wrap gap-2"><input type="hidden" name="id" value={deliverable.id} />{deliverable.requires_external_url && <input name="external_url" type="url" required placeholder={t("Paste a link to your work (Google Drive or preview)")} className="min-w-0 flex-1 bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} />}<input name="notes" required minLength={5} placeholder={t("Describe your new version…")} className="flex-1 min-w-48 bg-transparent border rounded-lg p-2 text-xs" style={{ borderColor: "var(--border)" }} /><button className="border rounded-lg px-3 py-2 text-xs" style={{ borderColor: "var(--border)" }}>{t("Submit for review")}</button></form>}
       </div>})}</div> : <div className="panel p-6 muted text-sm">{t("No deliverables assigned to you.")}</div>}
     </main>
   );

@@ -64,6 +64,11 @@ const arabic: Record<string, string> = Object.assign({}, {
     "Choose at least one specialist for every selected department.": "اختر مختصاً واحداً على الأقل لكل قسم محدد."
   }, {
     "Open deliverable →": "فتح المخرج ←"
+  }, {
+    "Require a link to the completed work": "اشترط رابطاً للعمل المنجز",
+    "Enable for posts, reels, designs, or other work submitted by URL. Leave off for reviews and tasks without a link.": "فعّل هذا الخيار للمنشورات والمقاطع والتصاميم والأعمال التي تُسلّم عبر رابط. اتركه مغلقاً للمراجعات والمهام التي لا تحتاج إلى رابط.",
+    "Paste a link to your work (Google Drive or preview)": "أضف رابط عملك (Google Drive أو معاينة)",
+    "Open submitted work ↗": "فتح العمل المقدّم ↗"
   });
 
 export function localize(lang: UiLang, text: string): string {
