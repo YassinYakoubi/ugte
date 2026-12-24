@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -10,13 +11,17 @@ export type WorkspaceAccess = Record<WorkspaceSection, boolean> & {
   accountApproved: boolean;
 };
 
-export async function getWorkspaceAccess(): Promise<WorkspaceAccess> {
+export const getWorkspaceAccess = cache(async (): Promise<WorkspaceAccess> => {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: profile } = user ? await supabase.from("profiles").select("account_status").eq("id", user.id).maybeSingle() : { data: null };
-  const roleRows = user
-    ? (await supabase.from("user_roles").select("role_id").eq("user_id", user.id).is("revoked_at", null)).data || []
-    : [];
+  const [profileResult, rolesResult] = user
+    ? await Promise.all([
+        supabase.from("profiles").select("account_status").eq("id", user.id).maybeSingle(),
+        supabase.from("user_roles").select("role_id").eq("user_id", user.id).is("revoked_at", null),
+      ])
+    : [{ data: null }, { data: [] }];
+  const profile = profileResult.data;
+  const roleRows = rolesResult.data || [];
   const roleIds = [...new Set(roleRows.map((row) => row.role_id))];
   const permissionRows = roleIds.length
     ? (await supabase.from("role_permissions").select("role_id,permission_id").in("role_id", roleIds)).data || []
@@ -39,7 +44,7 @@ export async function getWorkspaceAccess(): Promise<WorkspaceAccess> {
     notifications: true,
     accountApproved: !user || profile?.account_status === "active",
   };
-}
+});
 
 export async function requireWorkspaceSection(section: WorkspaceSection) {
   const access = await getWorkspaceAccess();
