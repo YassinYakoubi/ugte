@@ -16,7 +16,7 @@ export default async function Projects() {
   if (!user) redirect("/login");
 
   const [projectsResult, depsResult, ownRolesResult, rolePermissionsResult, specialistRolesResult, mineResult] = await Promise.all([
-    supabase.from("projects").select("id,title,status,created_at,idea_id,idea:ideas!projects_idea_id_fkey(title),deliverables(id,title,status,owner_id,current_version,due_at)").order("created_at", { ascending: false }),
+    supabase.from("projects").select("id,title,status,created_at,idea_id,idea:ideas!projects_idea_id_fkey(title,status),deliverables(id,title,status,owner_id,current_version,due_at)").order("created_at", { ascending: false }),
     supabase.from("departments").select("id,name,slug").eq("is_active", true).order("name"),
     supabase.from("user_roles").select("role_id,department_id").eq("user_id", user.id).is("revoked_at", null),
     supabase.from("role_permissions").select("role_id,permission_id"),
@@ -41,7 +41,7 @@ export default async function Projects() {
   ]);
   const campusByIdea = new Map<string, string[]>();
   for (const row of campusRows || []) campusByIdea.set(row.idea_id, [...(campusByIdea.get(row.idea_id) || []), row.campus_id]);
-  const projectProps = projects.map((project) => ({ id: project.id, title: project.title, campusIds: campusByIdea.get(project.idea_id) || [] }));
+  const projectProps = projects.map((project: any) => ({ id: project.id, title: project.title, ideaStatus: project.idea?.status || null, campusIds: campusByIdea.get(project.idea_id) || [] }));
   const profileMap = new Map((profiles || []).map((profile) => [profile.id, profile]));
   const specialistMap = new Map<string, { id: string; name: string; scopes: { departmentId: string | null; campusId: string | null }[] }>();
   for (const role of specialistRolesResult.data || []) {
@@ -93,7 +93,7 @@ export default async function Projects() {
     <main className="max-w-6xl mx-auto p-6 md:p-10">
       <Link href="/" className="muted text-sm">{t("← Workspace")}</Link>
       <h1 className="text-2xl font-semibold mt-5">{t("Content projects")}</h1>
-      <p className="muted text-sm mt-2 mb-7">{t("Projects are created automatically when an idea enters production.")}</p>
+      <p className="muted text-sm mt-2 mb-7">{t("Projects are created when an idea enters Research and Evaluation. Only Research & Editorial work can be assigned before Selection; production work opens after a moderator advances the idea to Production.")}</p>
 
       <section className="panel p-5 mb-7">
         <h2 className="font-semibold mb-4">{t("Create a deliverable")}</h2>
@@ -111,7 +111,7 @@ export default async function Projects() {
             <p className="muted text-xs mt-1">{t("Specialists:")} {(specialistsByDeliverable.get(deliverable.id) || []).join(", ") || "—"}</p>
           </div>)}
         </section>
-      ))}</div> : <div className="panel p-8 text-center muted text-sm">{t("No projects yet. Select an idea for production to create the first project.")}</div>}
+      ))}</div> : <div className="panel p-8 text-center muted text-sm">{t("No projects yet. Move a submitted idea into Research and Evaluation to start its research work.")}</div>}
 
       <h2 className="font-semibold mt-9 mb-3">{t("My deliverables")}</h2>
       {myDeliverables.length ? <div className="panel divide-y" style={{ borderColor: "var(--border)" }}>{myDeliverables.map((deliverable: any) => {

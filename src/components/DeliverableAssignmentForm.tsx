@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { createDeliverable } from "@/app/projects/actions";
 import { useTranslation } from "@/lib/LanguageContext";
 
-type Project = { id: string; title: string; campusIds: string[] };
+type Project = { id: string; title: string; ideaStatus: string | null; campusIds: string[] };
 type Department = { id: string; name: string; slug: string };
 type Specialist = { id: string; name: string; scopes: { departmentId: string | null; campusId: string | null }[] };
 
@@ -25,6 +25,10 @@ export default function DeliverableAssignmentForm({ projects, departments, speci
   const [departmentIds, setDepartmentIds] = useState<string[]>([]);
   const [specialistAssignments, setSpecialistAssignments] = useState<string[]>([]);
   const project = projects.find((item) => item.id === projectId);
+  const researchStage = project?.ideaStatus === "research_and_evaluation";
+  const productionStage = !project?.ideaStatus || project.ideaStatus === "production";
+  const researchDepartmentId = departments.find((department) => department.slug === "research-editorial")?.id;
+  const stageBlocked = Boolean(project && !researchStage && !productionStage);
   const linkRequired = departmentIds.some((departmentId) => {
     const slug = departments.find((department) => department.id === departmentId)?.slug;
     return ["audiovisual-production", "graphic-design", "research-editorial", "strategy-development"].includes(slug || "");
@@ -43,6 +47,7 @@ export default function DeliverableAssignmentForm({ projects, departments, speci
   }
 
   function toggleDepartment(departmentId: string) {
+    if (stageBlocked || (researchStage && departmentId !== researchDepartmentId)) return;
     const next = departmentIds.includes(departmentId)
       ? departmentIds.filter((id) => id !== departmentId)
       : [...departmentIds, departmentId];
@@ -66,6 +71,7 @@ export default function DeliverableAssignmentForm({ projects, departments, speci
         <option value="">{t("Select project")}</option>
         {projects.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
+      {project && <p className="md:col-span-2 rounded-lg border p-3 text-xs" style={fieldStyle}>{stageBlocked ? t("This project must reach Production before you can create production deliverables. Research & Evaluation moves to Selection automatically after Research & Editorial work is approved.") : researchStage ? t("This idea is in Research and Evaluation. Create Research & Editorial deliverables only; their approval advances the idea to Selection.") : t("This idea is in Production. Production deliverables can now be assigned across departments.")}</p>}
       <input required name="title" minLength={2} maxLength={180} placeholder={t("Deliverable title")} className={fieldClass} style={fieldStyle} />
       <input required name="deliverable_type" minLength={2} maxLength={100} placeholder={t("Type: script, carousel, reel…")} className={fieldClass} style={fieldStyle} />
       <input type="datetime-local" name="due_at" className={fieldClass} style={fieldStyle} />
@@ -76,7 +82,7 @@ export default function DeliverableAssignmentForm({ projects, departments, speci
         <legend className="px-1 text-xs font-medium">{t("Departments")}</legend>
         {departments.length ? <div className="flex flex-wrap gap-x-5 gap-y-2">
           {departments.map((department) => <label key={department.id} className="inline-flex items-center gap-2 text-sm">
-            <input type="checkbox" name="department_ids" value={department.id} checked={departmentIds.includes(department.id)} onChange={() => toggleDepartment(department.id)} />
+            <input type="checkbox" name="department_ids" value={department.id} checked={departmentIds.includes(department.id)} disabled={stageBlocked || (researchStage && department.id !== researchDepartmentId)} onChange={() => toggleDepartment(department.id)} />
             {department.name}
           </label>)}
         </div> : <p className="muted text-xs">{t("No departments are available in your assignment scope.")}</p>}
@@ -105,7 +111,7 @@ export default function DeliverableAssignmentForm({ projects, departments, speci
             })}
           </div>}
       </fieldset>
-      <button disabled={!everyDepartmentHasSpecialist} className="md:col-span-2 justify-self-start rounded-lg px-4 py-2 text-sm font-semibold text-black disabled:opacity-50" style={{ background: "var(--accent)" }}>{t("Create deliverable")}</button>
+      <button disabled={!everyDepartmentHasSpecialist || stageBlocked} className="md:col-span-2 justify-self-start rounded-lg px-4 py-2 text-sm font-semibold text-black disabled:opacity-50" style={{ background: "var(--accent)" }}>{t("Create deliverable")}</button>
     </form>
   );
 }

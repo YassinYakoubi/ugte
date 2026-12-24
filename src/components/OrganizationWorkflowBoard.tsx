@@ -19,6 +19,7 @@ export type WorkflowItem = {
 
 const STAGES = [
   { id: "idea_intake", name: "Idea Intake", phase: "Ideas", description: "New proposals awaiting initial triage" },
+  { id: "research_and_evaluation", name: "Research & Evaluation", phase: "Ideas", description: "Research work and evidence gathering before selection" },
   { id: "selection", name: "Selection", phase: "Ideas", description: "Assessment and approval decisions" },
   { id: "production", name: "Production", phase: "Content projects", description: "Tasks, deliverables, and versioning" },
   { id: "quality_review", name: "Quality Review", phase: "Content projects", description: "Version specific peer and lead review" },

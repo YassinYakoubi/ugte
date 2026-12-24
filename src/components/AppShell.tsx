@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslation } from "@/lib/LanguageContext";
 import { LayoutDashboard, Lightbulb, ListTodo, Users, ShieldCheck, FolderKanban, Send, BarChart3, Bell, Menu, X, Languages, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import FooterLogo from "@/components/FooterLogo";
+import GlobalNotificationBar from "@/components/GlobalNotificationBar";
 import type { WorkspaceAccess } from "@/lib/workspaceAccess";
 
 export default function AppShell({ children, workspaceAccess }: { children: React.ReactNode; workspaceAccess: WorkspaceAccess }) {
@@ -116,6 +117,7 @@ export default function AppShell({ children, workspaceAccess }: { children: Reac
         </main>
         <FooterLogo />
       </div>
+      <GlobalNotificationBar userId={workspaceAccess.userId} initialNotifications={workspaceAccess.initialNotifications} initialUnreadCount={workspaceAccess.unreadNotificationCount} />
     </div>
   );
 }

@@ -36,6 +36,19 @@ export async function createDeliverable(formData: FormData) {
   const dueAt = dueValue ? new Date(dueValue) : null;
   if (dueAt && Number.isNaN(dueAt.getTime())) throw new Error("Enter a valid deadline.");
 
+  const { data: project, error: projectError } = await supabase.from("projects")
+    .select("id,idea:ideas!projects_idea_id_fkey(status)").eq("id", projectId).maybeSingle();
+  if (projectError || !project) throw new Error("Project could not be loaded. Refresh and try again.");
+  const linkedIdea = Array.isArray(project.idea) ? project.idea[0] : project.idea;
+  if (linkedIdea?.status === "research_and_evaluation") {
+    const { data: selectedDepartments } = await supabase.from("departments").select("id,slug").in("id", departmentIds);
+    if (selectedDepartments?.length !== departmentIds.length || selectedDepartments.some((department) => department.slug !== "research-editorial")) {
+      throw new Error("During Research and Evaluation, create Research & Editorial deliverables only.");
+    }
+  } else if (linkedIdea && linkedIdea.status !== "production") {
+    throw new Error("This idea must be in Production before you can assign production deliverables.");
+  }
+
   const { error } = await supabase.rpc("create_deliverable_with_department_assignments", {
     target_project_id: projectId,
     target_title: title,

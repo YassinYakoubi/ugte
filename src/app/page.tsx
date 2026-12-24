@@ -8,6 +8,7 @@ import { requireApprovedAccount } from "@/lib/workspaceAccess";
 import LoadingScreen from "@/components/LoadingScreen";
 
 function workflowStage(status: string | null | undefined) {
+  if (status === "research_and_evaluation") return "research_and_evaluation";
   if (status === "selection") return "selection";
   if (status === "production" || status === "quality_review" || status === "publication" || status === "evaluation" || status === "completed") return status;
   return "idea_intake";
@@ -77,14 +78,20 @@ function buildWorkflowItems(data: {
     const pubStatuses = publications.map((publication: any) => publication.status);
     const status = project.status || "in_progress";
     const originStatus = origin?.status;
-    let stage = status === "completed" ? "completed" : workflowStage(originStatus);
-    if (stage === "idea_intake" || stage === "selection") {
-      if (pubStatuses.includes("published")) stage = "evaluation";
-      else if (pubStatuses.some((value: string) => value === "planned" || value === "scheduled")) stage = "publication";
-      else if (deliverableStatuses.some((value: string) => value === "submitted" || value === "in_review")) stage = "quality_review";
+    // The linked idea can still read "production" after its project advances.
+    // Prefer the latest downstream work state so submitted deliverables move
+    // the board card into review as soon as the version is submitted.
+    let stage = status === "completed" || originStatus === "completed" ? "completed" : workflowStage(originStatus);
+    const hasSubmittedWork = deliverableStatuses.some((value: string) => value === "submitted" || value === "in_review");
+    if (stage !== "completed" && (originStatus === "research_and_evaluation" || originStatus === "production") && hasSubmittedWork) {
+      stage = "quality_review";
+    } else if (stage !== "completed" && !originStatus) {
+      const pendingPublication = pubStatuses.some((value: string) => value === "planned" || value === "scheduled");
+      if (pendingPublication && deliverableStatuses.length && deliverableStatuses.every((value: string) => value === "approved")) stage = "publication";
+      else if (pubStatuses.includes("published") && !pendingPublication) stage = "evaluation";
+      else if (hasSubmittedWork) stage = "quality_review";
       else stage = "production";
     }
-    if (status === "completed") stage = "completed";
     const altStatus = origin && ["on_hold", "rejected", "cancelled"].includes(originStatus) ? originStatus as "on_hold" | "rejected" | "cancelled" : undefined;
     if (altStatus) stage = "other";
     const currentTransitions = origin ? transitionsByIdea.get(origin.id) || [] : [];
@@ -108,7 +115,7 @@ function buildWorkflowItems(data: {
       title: project.title, description: project.description || origin?.description || "", owner: names.get(project.created_by) || "Member",
       department: departmentNames.get(origin?.assigned_department_id) || departmentNames.get(deliverables[0]?.department_id) || "",
       campus: campusNames.get(tasks.find((task: any) => task.campus_id)?.campus_id) || "", createdAt: project.created_at,
-      deadline: dueDates[0] || null, priority: origin?.priority || "normal", statusKey, statusLabel: altStatus ? altStatus.replaceAll("_", " ") : stage === "completed" ? "Completed" : stage === "quality_review" ? "Awaiting review" : stage === "publication" ? "Ready to publish" : stage === "evaluation" ? evaluations.length ? "Evaluation recorded" : "Published · evaluation due" : status.replaceAll("_", " "),
+      deadline: dueDates[0] || null, priority: origin?.priority || "normal", statusKey, statusLabel: altStatus ? altStatus.replaceAll("_", " ") : stage === "completed" ? "Completed" : stage === "research_and_evaluation" ? "Research and evaluation" : stage === "selection" ? "Awaiting selection" : stage === "production" ? "In production" : stage === "quality_review" ? "Awaiting review" : stage === "publication" ? "Ready to publish" : stage === "evaluation" ? evaluations.length ? "Evaluation recorded" : "Published · evaluation due" : status.replaceAll("_", " "),
       progress, taskSummary: tasks.length ? `${completedTasks}/${tasks.length} tasks` : `${deliverables.filter((item: any) => ["approved", "published"].includes(item.status)).length}/${deliverables.length} deliverables`,
       version: deliverables.reduce((max: number, item: any) => Math.max(max, Number(item.current_version) || 0), 0) || null,
       contributors: contributorIds.map(id => names.get(id) || "Contributor"), relatedId: origin ? displayId("IDEA", origin.id) : null, history: projectHistory,
