@@ -15,25 +15,35 @@ export async function createDeliverable(formData: FormData) {
   const type = String(formData.get("deliverable_type") || "").trim();
   const dueValue = String(formData.get("due_at") || "");
   const departmentIds = formData.getAll("department_ids").map(String);
-  const specialistIds = formData.getAll("specialist_ids").map(String);
+  const specialistAssignments = formData.getAll("specialist_assignments").map(String).map((value) => {
+    const [departmentId, specialistId, extra] = value.split("|");
+    return { departmentId, specialistId, valid: Boolean(departmentId && specialistId && !extra) };
+  });
 
   if (!projectId || title.length < 2 || title.length > 180 || type.length < 2 || type.length > 100) {
     throw new Error("Enter a project, title and deliverable type.");
   }
   if (description.length > 5000) throw new Error("Description must be 5,000 characters or fewer.");
-  if (departmentIds.length === 0 || specialistIds.length === 0) {
-    throw new Error("Choose at least one department and one eligible specialist.");
+  if (departmentIds.length === 0 || specialistAssignments.length === 0 || specialistAssignments.some((assignment) => !assignment.valid)) {
+    throw new Error("Choose at least one department and a specialist for each department.");
+  }
+  const assignmentDepartmentIds = specialistAssignments.map((assignment) => assignment.departmentId);
+  const specialistIds = specialistAssignments.map((assignment) => assignment.specialistId);
+  if (departmentIds.some((departmentId) => !assignmentDepartmentIds.includes(departmentId)) ||
+      assignmentDepartmentIds.some((departmentId) => !departmentIds.includes(departmentId))) {
+    throw new Error("Choose at least one eligible specialist for every selected department.");
   }
   const dueAt = dueValue ? new Date(dueValue) : null;
   if (dueAt && Number.isNaN(dueAt.getTime())) throw new Error("Enter a valid deadline.");
 
-  const { error } = await supabase.rpc("create_deliverable_with_assignments", {
+  const { error } = await supabase.rpc("create_deliverable_with_department_assignments", {
     target_project_id: projectId,
     target_title: title,
     target_description: description,
     target_type: type,
     target_due_at: dueAt?.toISOString() ?? null,
     assigned_department_ids: departmentIds,
+    assigned_specialist_department_ids: assignmentDepartmentIds,
     assigned_specialist_ids: specialistIds,
   });
   if (error) throw new Error(error.message);

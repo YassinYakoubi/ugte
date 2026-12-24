@@ -8,6 +8,10 @@ import { getWorkspaceAccess } from "@/lib/workspaceAccess";
 export const metadata: Metadata = {
   title: "UGTE | Organization Workspace",
   description: "Centralized research, content production and publishing operations.",
+  icons: {
+    icon: [{ url: "/logo.webp", type: "image/webp" }],
+    shortcut: [{ url: "/logo.webp", type: "image/webp" }],
+  },
 };
 
 async function WorkspaceFrame({ children }: { children: React.ReactNode }) {

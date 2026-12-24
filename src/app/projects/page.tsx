@@ -55,14 +55,14 @@ export default async function Projects() {
   const deliverableIds = projects.flatMap((project: any) => project.deliverables?.map((deliverable: any) => deliverable.id) || []);
   const [departmentLinks, contributorLinks, myContributorLinks] = await Promise.all([
     deliverableIds.length ? supabase.from("deliverable_departments").select("deliverable_id,department_id").in("deliverable_id", deliverableIds) : Promise.resolve({ data: [] }),
-    deliverableIds.length ? supabase.from("deliverable_contributors").select("deliverable_id,user_id,response_status").in("deliverable_id", deliverableIds) : Promise.resolve({ data: [] }),
+    deliverableIds.length ? supabase.from("deliverable_contributors").select("deliverable_id,department_id,user_id,response_status").in("deliverable_id", deliverableIds) : Promise.resolve({ data: [] }),
     supabase.from("deliverable_contributors").select("deliverable_id,response_status,response_note").eq("user_id", user.id),
   ]);
   const departmentNames = new Map(departments.map((department) => [department.id, department.name]));
   const departmentByDeliverable = new Map<string, string[]>();
   for (const row of departmentLinks.data || []) departmentByDeliverable.set(row.deliverable_id, [...(departmentByDeliverable.get(row.deliverable_id) || []), departmentNames.get(row.department_id) || "Department"]);
   const specialistsByDeliverable = new Map<string, string[]>();
-  for (const row of contributorLinks.data || []) specialistsByDeliverable.set(row.deliverable_id, [...(specialistsByDeliverable.get(row.deliverable_id) || []), `${profileMap.get(row.user_id)?.display_name || "Specialist"} (${row.response_status})`]);
+  for (const row of contributorLinks.data || []) specialistsByDeliverable.set(row.deliverable_id, [...(specialistsByDeliverable.get(row.deliverable_id) || []), `${profileMap.get(row.user_id)?.display_name || "Specialist"} — ${departmentNames.get(row.department_id) || "Department"} (${row.response_status})`]);
 
   const myAssignmentByDeliverable = new Map<string, { status: string; note: string | null }>();
   for (const row of myContributorLinks.data || []) myAssignmentByDeliverable.set(row.deliverable_id, { status: row.response_status, note: row.response_note });

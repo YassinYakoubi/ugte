@@ -41,7 +41,7 @@ export default function AppShell({ children, workspaceAccess }: { children: Reac
       {/* Mobile Header with Sandwich Menu */}
       <header className="md:hidden flex items-center justify-between p-4 border-b bg-[var(--surface,#141721)] sticky top-0 z-30" style={{ borderColor: "var(--border)" }}>
         <div className="flex items-center gap-2.5">
-          <Image src="/logo.png" alt="UGTE Logo" width={32} height={32} className="rounded-lg object-cover shadow" />
+          <Image src="/logo.webp" alt="UGTE Logo" width={32} height={32} className="rounded-lg object-cover shadow" />
           <span className="text-lg font-bold">UGTE<span className="text-amber-400">.</span></span>
         </div>
         <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 rounded-lg border" style={{ borderColor: "var(--border)" }}>
@@ -55,7 +55,7 @@ export default function AppShell({ children, workspaceAccess }: { children: Reac
           <div className="w-72 bg-[var(--surface,#141721)] p-5 flex flex-col gap-6 h-full border-r shadow-2xl" style={{ borderColor: "var(--border)" }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Image src="/logo.png" alt="UGTE Logo" width={34} height={34} className="rounded-xl object-cover" />
+                <Image src="/logo.webp" alt="UGTE Logo" width={34} height={34} className="rounded-xl object-cover" />
                 <span className="text-xl font-bold">UGTE<span className="text-amber-400">.</span></span>
               </div>
               <button onClick={() => setMobileOpen(false)} className="p-1"><X size={20} /></button>
@@ -90,7 +90,7 @@ export default function AppShell({ children, workspaceAccess }: { children: Reac
       {desktopSidebarOpen && <aside className="hidden md:flex w-64 shrink-0 flex-col gap-6 border-r p-5 transition-[width] duration-200 sticky top-0 h-dvh overflow-y-auto" style={{ borderColor: "var(--border)", background: "var(--surface,#141721)" }}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-3">
-            <Image src="/logo.png" alt="UGTE Logo" width={38} height={38} className="shrink-0 rounded-xl object-cover shadow-md" />
+            <Image src="/logo.webp" alt="UGTE Logo" width={38} height={38} className="shrink-0 rounded-xl object-cover shadow-md" />
             <div className="min-w-0"><div className="truncate text-xl font-bold tracking-wide">UGTE<span className="text-amber-400">.</span></div><p className="muted truncate text-[11px] font-normal">{t("Organization workspace")}</p></div>
           </div>
           <button type="button" onClick={() => setDesktopSidebarOpen(false)} aria-label={t("Close sidebar")} title={t("Close sidebar")} className="muted shrink-0 rounded-lg border p-2 hover:bg-white/5" style={{ borderColor: "var(--border)" }}><PanelLeftClose size={17}/></button>
