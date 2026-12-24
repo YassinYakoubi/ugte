@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { Crown, UserRound } from "lucide-react";
 import { getServerLanguage } from "@/lib/serverLanguage";
 import { requireApprovedAccount } from "@/lib/workspaceAccess";
 
@@ -73,7 +74,7 @@ export default async function Organization() {
     : { data: [] };
   const canManageRoles = isSuperAdmin || roleRows?.some((r: any) => ["general_moderator", "moderator", "content_moderator"].includes(r.role_id)) || ownRolePermissions?.some((permission: any) => permission.permission_id === "roles.manage");
   const directoryRows = directory.data || [];
-  const departmentMembers = (departmentName: string, roleId: string) => directoryRows
+  const departmentMembers = (departmentName: string, roleId: string): string[] => directoryRows
     .filter((row: any) => row.department_name === departmentName && row.role_id === roleId)
     .map((row: any) => row.display_name);
   const organizationRoles = ["super_admin", "general_moderator", "quality_reviewer", "platform_developer"];
@@ -83,6 +84,14 @@ export default async function Organization() {
     quality_reviewer: "Quality Reviewer",
     platform_developer: "Platform Developer",
   };
+  const visibleSpecialists = 4;
+  const specialistItems = (names: string[]) => names.map((name, index) => (
+    <li key={`${name}:${index}`} className="flex min-w-0 items-center gap-2.5" title={name}>
+      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border accent" style={{ borderColor: "var(--border)" }}><UserRound size={14} /></span>
+      <span className="sr-only">{t("Department Specialists")}: </span>
+      <span className="truncate text-xs">{name}</span>
+    </li>
+  ));
 
   return (
     <main className="max-w-6xl mx-auto p-6 md:p-10">
@@ -93,16 +102,49 @@ export default async function Organization() {
         <h2 className="font-semibold mb-3">{t("Organization directory")}</h2>
         {directory.error ? <div className="panel p-4 text-sm text-amber-300">{t("The organization directory is not available yet. Apply the latest Supabase migration to enable it.")}</div> : <>
           <h3 className="muted text-xs uppercase tracking-wide mb-2">{t("Department teams")}</h3>
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-3 mb-6">
+          <div className="muted mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <span className="inline-flex items-center gap-1.5"><Crown size={13} className="accent" aria-hidden="true" />{t("Department Head")}</span>
+            <span className="inline-flex items-center gap-1.5"><UserRound size={13} className="accent" aria-hidden="true" />{t("Department Specialists")}</span>
+          </div>
+          <div className="grid items-start sm:grid-cols-2 xl:grid-cols-3 gap-3 mb-6">
             {deps.data?.map((department: any) => {
               const heads = departmentMembers(department.name, "department_head");
               const specialists = departmentMembers(department.name, "team_specialist");
-              return <article className="panel p-4" key={department.id}>
-                <h4 className="font-medium text-sm">{department.name}</h4>
-                <p className="muted text-xs mt-3">{t("Department Head")}</p>
-                <p className="text-sm mt-1">{heads.length ? heads.join(", ") : t("Not assigned")}</p>
-                <p className="muted text-xs mt-3">{t("Department Specialists")} ({specialists.length})</p>
-                <p className="text-sm mt-1">{specialists.length ? specialists.join(", ") : t("No specialists assigned")}</p>
+              const rest = specialists.slice(visibleSpecialists);
+              return <article className="panel overflow-hidden transition hover:-translate-y-0.5 hover:border-amber-400/50 hover:shadow-xl motion-reduce:transform-none" key={department.id}>
+                <header className="flex items-center justify-between gap-2 border-b px-4 py-3" style={{ borderColor: "var(--border)" }}>
+                  <h4 className="min-w-0 truncate text-sm font-semibold">{department.name}</h4>
+                  <span className="muted shrink-0 text-xs">{heads.length + specialists.length}</span>
+                </header>
+                <div className="p-4">
+                  {heads.length ? (
+                    <ul className="space-y-2">
+                      {heads.map((name, index) => (
+                        <li key={`${name}:${index}`} className="flex min-w-0 items-center gap-2.5" title={name}>
+                          <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-black" style={{ background: "var(--accent)" }}><Crown size={17} /></span>
+                          <span className="sr-only">{t("Department Head")}: </span>
+                          <span className="truncate text-sm font-semibold">{name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="muted flex items-center gap-2.5 text-xs">
+                      <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-dashed" style={{ borderColor: "var(--border)" }}><Crown size={15} /></span>
+                      <span className="sr-only">{t("Department Head")}: </span>{t("Not assigned")}
+                    </p>
+                  )}
+                  <div className="ml-[18px] mt-2 border-l pl-4 pt-1" style={{ borderColor: "var(--border)" }}>
+                    {specialists.length
+                      ? <ul className="space-y-2">{specialistItems(specialists.slice(0, visibleSpecialists))}</ul>
+                      : <p className="muted text-xs">{t("No specialists assigned")}</p>}
+                    {rest.length > 0 && (
+                      <details className="mt-2">
+                        <summary className="accent cursor-pointer py-1 text-xs">+{rest.length}</summary>
+                        <ul className="mt-2 space-y-2">{specialistItems(rest)}</ul>
+                      </details>
+                    )}
+                  </div>
+                </div>
               </article>;
             })}
           </div>
