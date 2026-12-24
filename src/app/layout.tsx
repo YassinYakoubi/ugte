@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import AppShell from "@/components/AppShell";
-import LoadingScreen from "@/components/LoadingScreen";
 import { cookies } from "next/headers";
 import { getWorkspaceAccess } from "@/lib/workspaceAccess";
 
@@ -24,9 +22,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-theme="dark">
       <body>
         <LanguageProvider initialLang={lang}>
-          <Suspense fallback={<LoadingScreen />}>
-            <WorkspaceFrame>{children}</WorkspaceFrame>
-          </Suspense>
+          <WorkspaceFrame>{children}</WorkspaceFrame>
         </LanguageProvider>
       </body>
     </html>

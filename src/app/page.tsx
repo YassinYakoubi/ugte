@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import OrganizationWorkflowBoard, { type WorkflowItem } from "@/components/OrganizationWorkflowBoard";
 import { getServerLanguage } from "@/lib/serverLanguage";
 import { requireApprovedAccount } from "@/lib/workspaceAccess";
+import LoadingScreen from "@/components/LoadingScreen";
 
 function workflowStage(status: string | null | undefined) {
   if (status === "selection") return "selection";
@@ -115,7 +117,7 @@ function buildWorkflowItems(data: {
   return result.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export default async function Home() {
+async function HomeContent() {
   await requireApprovedAccount();
   const { t } = await getServerLanguage();
   const supabase = await createClient();
@@ -143,4 +145,8 @@ export default async function Home() {
   return <main className="min-h-0 min-w-0 w-full max-w-full p-2 sm:p-3">
      <div className="min-h-0 min-w-0 w-full max-w-full">{workflowError ? <div className="panel p-5 text-sm text-amber-300">{t("Workflow visualization is temporarily unavailable because some workflow data could not be loaded.")}</div> : <OrganizationWorkflowBoard items={workflowItems} asOf={new Date().toISOString()}/>}</div>
     </main>;
+}
+
+export default function Home() {
+  return <Suspense fallback={<LoadingScreen />}><HomeContent /></Suspense>;
 }
