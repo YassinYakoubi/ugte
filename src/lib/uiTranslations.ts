@@ -62,6 +62,8 @@ const arabic: Record<string, string> = Object.assign({}, {
     "Choose specialists for each department": "اختر المختصين لكل قسم",
     "No eligible specialists are available for this department and project campus.": "لا يوجد مختصون مؤهلون لهذا القسم وفرع المشروع.",
     "Choose at least one specialist for every selected department.": "اختر مختصاً واحداً على الأقل لكل قسم محدد."
+  }, {
+    "Open deliverable →": "فتح المخرج ←"
   });
 
 export function localize(lang: UiLang, text: string): string {

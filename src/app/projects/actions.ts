@@ -75,6 +75,7 @@ export async function submitVersion(formData: FormData) {
   const { error: updateError } = await supabase.from("deliverables").update({ current_version: next, status: "submitted" }).eq("id", id);
   if (updateError) throw new Error(updateError.message);
   revalidatePath("/projects");
+  revalidatePath("/tasks");
   revalidatePath("/");
   revalidatePath("/reviews");
 }
@@ -95,6 +96,7 @@ export async function respondToAssignment(formData: FormData) {
   });
   if (error) throw new Error(error.message);
   revalidatePath("/projects");
+  revalidatePath("/tasks");
   revalidatePath("/notifications");
   revalidatePath("/");
 }
